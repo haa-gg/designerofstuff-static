@@ -1,100 +1,222 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stark — Pathfinder 2e AI Assistant</title>
-  <meta name="description" content="Stark is a Chrome Side Panel extension for Pathfinder 2e players and Game Masters with local rules lookup, Pathbuilder 2e character integration, and Google Docs campaign notes sync.">
-  <link rel="icon" type="image/png" href="assets/icon128.png">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="./">
-        <img src="assets/icon128.png" alt="Stark logo">
-        <span>Stark</span>
-      </a>
-      <nav class="nav-links">
-        <a href="./" class="active">Home</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
-        <a href="https://github.com/haa-gg/stark" target="_blank" rel="noopener">GitHub</a>
-      </nav>
-    </div>
-  </header>
+<!doctype html>
+<html class="no-js" lang="en" >
+	<head>
+	<!-- 
+	Digging around in the HTML, huh? 
+	That's awesome! 
+	If you want the source files for this project to mess around with, head over to https://github.com/haa-gg/TastesLikeNeonThrashMetal
+	and download my repo.
+	-->
+	<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TK2BPCQ');</script>
+<!-- End Google Tag Manager -->
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
 
-  <main class="container">
-    <section class="hero">
-      <img class="hero-icon" src="assets/icon128.png" alt="Stark purple crystal icon">
-      <h1>Stark: Your Pathfinder 2e Rules Lawyer</h1>
-      <p class="subtitle">
-        A fast, local-first Chrome Side Panel companion for Pathfinder 2e Game Masters and players — combining bundled rules lookup, Pathbuilder 2e character data, and your Google Docs campaign notes.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/stark-pathfinder-2e-ai/egkcdliplfbfkbpjhcoefafabohgifpb" target="_blank" rel="noopener">
-          Install from Chrome Web Store
-        </a>
-        <a class="btn btn-secondary" href="https://github.com/haa-gg/stark" target="_blank" rel="noopener">
-          View Source on GitHub
-        </a>
-      </div>
-    </section>
+	<title>Stark: Your Pathfinder 2e Rules Lawyer - Glendon Gengel&#039;s Portfolio</title>
+	<meta name="description" content="Stark is a local-first Chrome Side Panel AI assistant for Pathfinder 2e players and Game Masters built by Glendon Gengel, integrating local PF2e rules, Pathbuilder 2e JSONs, and Google Docs campaign notes." />
+	<link rel="canonical" href="https://designerofstuff.com/stark/" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="Stark: Your Pathfinder 2e Rules Lawyer - Glendon Gengel&#039;s Portfolio" />
+	<meta property="og:description" content="A local-first Chrome Side Panel extension for Pathfinder 2e Game Masters and players—combining bundled Remaster rules, Pathbuilder 2e character sheets, Google Docs campaign notes, and bring-your-own AI fallback." />
+	<meta property="og:url" content="https://designerofstuff.com/stark/" />
+	<meta property="og:site_name" content="Glendon Gengel&#039;s Portfolio" />
+	<meta property="article:published_time" content="2026-12-04T18:25:00+00:00" />
+	<meta property="article:modified_time" content="2026-12-04T18:25:00+00:00" />
+	<meta property="og:image" content="https://designerofstuff.com/wp-content/uploads/2026/12/stark-store-screenshot.jpg" />
+	<meta property="og:image:type" content="image/jpeg" />
+	<meta name="author" content="Glendon Gengel" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<script type="application/ld+json">{"@context":"https:\/\/schema.org","@graph":[{"@type":"SoftwareApplication","name":"Stark: Your Pathfinder 2e Rules Lawyer","applicationCategory":"BrowserApplication","operatingSystem":"Chrome","url":"https:\/\/chromewebstore.google.com\/detail\/stark-your-pathfinder-2e\/egkcdliplfbfkbpjhcoefafabohgifpb","author":{"@type":"Person","name":"Glendon Gengel"}},{"@type":"WebPage","@id":"https:\/\/designerofstuff.com\/stark\/","url":"https:\/\/designerofstuff.com\/stark\/","name":"Stark: Your Pathfinder 2e Rules Lawyer - Glendon Gengel's Portfolio","inLanguage":"en"}]}</script>
 
-    <section>
-      <div class="grid">
-        <article class="card">
-          <h3>Bundled PF2e Rules &amp; Build Guides</h3>
-          <p>Searches locally bundled Pathfinder 2e Remaster rules, spells, feats, conditions, actions, and curated class build guides directly inside your browser.</p>
-        </article>
-        <article class="card">
-          <h3>Google Docs Campaign Notes</h3>
-          <p>Optional read-only Google Docs integration (<code>documents.readonly</code>) lets Stark read all tabs of the campaign Google Docs URLs you configure to answer lore and session questions.</p>
-        </article>
-        <article class="card">
-          <h3>Pathbuilder 2e Character Sheets</h3>
-          <p>Paste Pathbuilder 2e JSON export URLs so Stark understands your party's exact stats, prepared/known spells, feats, skills, and equipment.</p>
-        </article>
-        <article class="card">
-          <h3>Bring Your Own AI Provider</h3>
-          <p>Configure a custom fallback stack using Google Gemini, OpenRouter, Groq, or a private local LLM server (Ollama / LM Studio).</p>
-        </article>
-        <article class="card">
-          <h3>Multi-Campaign Profiles</h3>
-          <p>Switch between campaigns effortlessly, with optional Supabase profile sync to carry your settings and URLs across machines.</p>
-        </article>
-        <article class="card">
-          <h3>Privacy &amp; Limited Use</h3>
-          <p>No ads, no analytics, and no data selling. Google Docs content is fetched read-only solely to build context for the questions you ask. <a href="privacy.html">Read our Privacy Policy</a>.</p>
-        </article>
-      </div>
-    </section>
+<link rel='dns-prefetch' href='https://ajax.googleapis.com/' />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}
+</style>
+<style id="wp-block-image-inline-css">
+.wp-block-image>a,.wp-block-image>figure>a{display:inline-block}.wp-block-image img{box-sizing:border-box;height:auto;max-width:100%;vertical-align:bottom}.wp-block-image figure{margin:0}
+</style>
+<style id="wp-block-list-inline-css">
+ol,ul{box-sizing:border-box}
+</style>
+<style id="wp-block-separator-inline-css">
+.wp-block-separator{border:none;border-top:2px solid}
+</style>
 
-    <section>
-      <div class="screenshots">
-        <figure>
-          <img src="assets/screenshot-chat.jpg" alt="Stark side panel chat interface">
-          <figcaption>Ask rules, spell, or campaign lore questions right next to your VTT or notes.</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/screenshot-settings.jpg" alt="Stark settings and campaign configuration">
-          <figcaption>Connect Google Docs campaign notes, Pathbuilder character URLs, and AI providers.</figcaption>
-        </figure>
-      </div>
-    </section>
-  </main>
+<link rel='stylesheet' id='main-stylesheet-css' href='../wp-content/themes/Portfolio/assets/stylesheets/foundation.css' media='all' />
+<link rel='stylesheet' id='wp-block-paragraph-css' href='../wp-includes/blocks/paragraph/style.min.css' media='all' />
+<link rel='stylesheet' id='wp-block-heading-css' href='../wp-includes/blocks/heading/style.min.css' media='all' />
+<script id="jquery-js" src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.0/jquery.min.js?ver=2.1.0"></script>
+<link rel="icon" href="../wp-content/uploads/2017/11/cropped-logo-32x32.png" sizes="32x32" />
+<link rel="icon" href="../wp-content/uploads/2017/11/cropped-logo-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="../wp-content/uploads/2017/11/cropped-logo-180x180.png" />
+<meta name="msapplication-TileImage" content="https://designerofstuff.com/wp-content/uploads/2017/11/cropped-logo-270x270.png" />
+				</head>
+	<body class="wp-singular post-template-default single single-post single-format-standard wp-theme-Portfolio offcanvas">
+	<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TK2BPCQ"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+	
+	
+	<div class="off-canvas-wrapper">
+		
+<nav class="mobile-off-canvas-menu off-canvas position-left" id="mobile-menu" data-off-canvas data-auto-focus="false" role="navigation">
+ <div class="menu-header"><ul id="menu-menu" class="menu"><li id="menu-item-50" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-50"><a href="../index.html">Home/ Web Development</a></li>
+<li id="menu-item-49" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-49"><a href="../graphic-design.html">Graphic Design</a></li>
+<li id="menu-item-51" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-51"><a href="../about.html">About</a></li>
+<li id="menu-item-90" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-90"><a href="../contact/index.html">Contact</a></li>
+</ul></div></nav>
 
-  <footer>
-    <div class="container footer-inner">
-      <div>Stark — Open-source Pathfinder 2e Chrome Extension</div>
-      <div class="footer-links">
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
-        <a href="mailto:glendon.gengel@gmail.com">Support</a>
-        <a href="https://github.com/haa-gg/stark" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div>
-  </footer>
+<div class="off-canvas-content" data-off-canvas-content>
+	
+
+	
+	<header class="site-header hide-for-large" role="banner">
+		<div class="site-title-bar title-bar " >
+			<div class="title-bar-left">
+				<button class="menu-icon" type="button" data-toggle="mobile-menu"></button>
+				
+			</div>
+		</div>
+		
+	</header>
+
+	<section class="container">
+		
+		<div class="desk-nav show-for-large">
+	
+<div class="menu-header"><ul id="menu-menu-1" class="menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-50"><a href="../index.html">Home/ Web Development</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-49"><a href="../graphic-design.html">Graphic Design</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-51"><a href="../about.html">About</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-90"><a href="../contact/index.html">Contact</a></li>
+</ul></div>	
+</div>
+
+<div class="row hero-head">
+
+<div class="column small-12">
+
+<a href="../index.html">
+    <img src="../wp-content/themes/Portfolio/assets/images/logo2.png" class="logo" alt="Glendon Gengel's Design and Development Work">
+</a>
+
+</div>
+
+</div>
+
+
+
+
+	<div class="row" role="main">
+
+		<div class="column small-12"> 
+
+			<div class="fp-intro">
+
+													<div class="fi-wrap">
+						
+						<img src="../wp-content/uploads/2026/12/stark-store-screenshot.jpg" class="attachment-post-thumbnail size-post-thumbnail wp-post-image" alt="Stark AI Chrome Side Panel running alongside a virtual tabletop map during a Pathfinder 2e airship heist" decoding="async" fetchpriority="high" />
+					</div>
+				
+
+				<div class="post-stark post type-post status-publish format-standard has-post-thumbnail hentry category-web-development" id="post-stark">
+										<div class="entry-content">
+						<h1>Stark: Your Pathfinder 2e Rules Lawyer</h1>
+
+<p class="wp-block-paragraph">Pathfinder 2e is an awesome system, right up until you&#8217;re mid-combat and someone asks how persistent bleed interacts with an unconscious ally, what spell slots your Druid has prepped for an airship heist, or what that sketchy NPC&#8217;s name was three sessions ago. Asking a generic AI chatbot usually gets you confident-sounding D&amp;D 5e rules mashed together with hallucinated Pathfinder lore.</p>
+
+<p class="wp-block-paragraph">So I built <strong>Stark</strong>—a local-first Chrome Side Panel companion (named after a character from our own campaign!) that sits right next to your virtual tabletop and pulls answers straight from bundled Pathfinder 2e Remaster rulebooks, your party&#8217;s Pathbuilder 2e character sheets, and your private Google Docs campaign notes.</p>
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+<h3 class="wp-block-heading">The Tech Stack</h3>
+
+<ul class="wp-block-list">
+<li><strong>Platform:</strong> Chrome Extension (Manifest V3 Side Panel API)</li>
+<li><strong>Language:</strong> Vanilla JavaScript, HTML, CSS (with <code>marked.js</code> &amp; <code>DOMPurify</code>)</li>
+<li><strong>AI Providers:</strong> Cascading drag-and-drop fallback stack (Google Gemini, Groq, OpenRouter, or local LLMs via Ollama / LM Studio)</li>
+<li><strong>Integrations:</strong> Google Docs API (read-only OAuth via <code>chrome.identity</code>), Pathbuilder 2e JSON exports, optional Supabase campaign profile sync</li>
+<li><strong>Retrieval:</strong> Local &#8220;Poor Man&#8217;s RAG&#8221; regex search + smart context routing + 10-minute browser cache</li>
+</ul>
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+<p class="wp-block-paragraph">Links: <a href="https://chromewebstore.google.com/detail/stark-your-pathfinder-2e/egkcdliplfbfkbpjhcoefafabohgifpb" target="_blank" rel="noopener">Install on Chrome Web Store</a> | <a href="https://github.com/haa-gg/stark" target="_blank" rel="noopener">Open Source Repo on GitHub</a> | <a href="https://haa-gg.github.io/stark/" target="_blank" rel="noopener">Project Page</a></p>
+
+<h3 class="wp-block-heading">Local &#8220;Poor Man&#8217;s RAG&#8221; &amp; Smart Routing</h3>
+
+<p class="wp-block-paragraph">Instead of paying for a vector database or blasting 300,000 words of rulebooks into every prompt, Stark keeps everything lean right inside the extension:</p>
+
+<ol class="wp-block-list">
+<li><strong>Smart Context Router:</strong> Before answering your question, a fast routing pass figures out what you actually need—Player Rules, GM Rules, Campaign Notes, or Party Sheets—so you&#8217;re not burning tokens on irrelevant context.</li>
+<li><strong>Bundled PF2e Rulebooks:</strong> Pre-bundles the Pathfinder 2e Remaster Core, Advanced Player&#8217;s Guide, and GM Core rules locally and filters relevant sections with JavaScript regex before hitting the model.</li>
+<li><strong>10-Minute Context Caching:</strong> Caches fetched Google Docs tabs and Pathbuilder 2e character JSONs in the browser so mid-session follow-ups come back fast (plus a live token meter so you can watch usage in real time).</li>
+</ol>
+
+<h3 class="wp-block-heading">Google Docs + Pathbuilder 2e + Cascading AI Fallback</h3>
+
+<p class="wp-block-paragraph">Every table runs things a little differently, so Stark lets you wire up your own campaign stack right in the settings drawer:</p>
+
+<ul class="wp-block-list">
+<li><strong>Multi-Tab Google Docs Sync:</strong> Sign in once via OAuth (<code>documents.readonly</code>) and paste your campaign doc URL—Stark reads across all tabs to answer lore and session-history questions.</li>
+<li><strong>Pathbuilder 2e Party Awareness:</strong> Drop in your party&#8217;s Pathbuilder JSON links so Stark knows everyone&#8217;s stats, feats, equipment, and prepared spells.</li>
+<li><strong>Drag-and-Drop Provider Fallback:</strong> Order Gemini, Groq, OpenRouter, or a local Ollama / LM Studio server however you want. If your top provider hits a rate limit mid-game, Stark silently fails over to the next one in line without dropping your question.</li>
+</ul>
+
+<figure class="wp-block-image size-large"><a href="../wp-content/uploads/2026/12/stark-settings-screenshot.jpg"><img decoding="async" src="../wp-content/uploads/2026/12/stark-settings-screenshot.jpg" alt="Stark configuration panel showing Google Docs campaign notes integration, Pathbuilder JSON URLs, and context routing settings" /></a></figure>
+
+<h3 class="wp-block-heading">Want it at your table?</h3>
+
+<p class="wp-block-paragraph">Grab Stark straight from the <a href="https://chromewebstore.google.com/detail/stark-your-pathfinder-2e/egkcdliplfbfkbpjhcoefafabohgifpb" target="_blank" rel="noopener">Chrome Web Store</a>, or poke around the source code over on <a href="https://github.com/haa-gg/stark" target="_blank" rel="noopener">GitHub</a>.</p>
+					</div>
+					<footer>
+												<p></p>
+					</footer>
+																			</div>
+
+			</div>
+
+		</div>
+
+	</section>
+
+
+<div class="row site-foot">
+	
+	<div class="column small-12">
+		<p>Website copyright 2026. All rights reser-- Nah, I'm just playing with ya, the whole thing is up on an open repo on <a href="https://github.com/haa-gg/TastesLikeNeonThrashMetal">github!</a></p>
+
+		<p>Feel free to use it, break it, fix it, trash it, change it, mail, upgrate it.</p>
+	</div>
+
+</div>
+
+		</section>
+
+		</div><!-- Close off-canvas content -->
+	</div><!-- Close off-canvas wrapper -->
+
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/Portfolio/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script id="wp-hooks-js" src="../wp-includes/js/dist/hooks.min.js"></script>
+<script id="wp-i18n-js" src="../wp-includes/js/dist/i18n.min.js"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="foundation-js" src="../wp-content/themes/Portfolio/assets/javascript/foundation.js"></script>
+<script id="wp-polyfill-js" src="../wp-includes/js/dist/vendor/wp-polyfill.min.js"></script>
 </body>
 </html>
-
