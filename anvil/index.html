@@ -1,299 +1,540 @@
 <!doctype html>
-<html class="no-js" lang="en" >
-	<head>
-	<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-TK2BPCQ');</script>
-<!-- End Google Tag Manager -->
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-TK2BPCQ');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <title>Anvil — D&amp;D Beyond Homebrew Magic Item Importer</title>
+  <meta name="description" content="Paste plain-text 5e homebrew magic items and let Anvil automatically build the D&amp;D Beyond item, modifiers, charges, and custom spells in seconds." />
+  <link rel="canonical" href="https://designerofstuff.com/anvil/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Anvil — D&amp;D Beyond Homebrew Magic Item Importer" />
+  <meta property="og:description" content="Stop spending 15 minutes clicking through D&amp;D Beyond forms. Paste 5e magic item text and let Anvil auto-fill modifiers, charges, and custom spells." />
+  <meta property="og:url" content="https://designerofstuff.com/anvil/" />
+  <meta property="og:image" content="https://designerofstuff.com/wp-content/uploads/2026/12/anvil-finished-item.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="anvil-icon.png" sizes="128x128" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"SoftwareApplication","name":"Anvil — D&D Beyond Homebrew Magic Item Importer","applicationCategory":"BrowserApplication","operatingSystem":"Chrome","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https:\/\/chromewebstore.google.com\/detail\/anvil-a-homebrew-dd-beyon\/dhfkoipncpnemdgbigibpfbfchhcplji","author":{"@type":"Person","name":"Glendon Gengel"}}</script>
+  <style>
+    :root {
+      --parchment: #f9f8f5;
+      --surface: #ffffff;
+      --ink: #242527;
+      --muted: #4a4a4a;
+      --border: #d3cfc8;
+      --divider: #e7e5df;
+      --ddb-red: #c53131;
+      --ddb-red-dark: #a32626;
+      --ddb-blue: #1c91d4;
+      --ddb-blue-hover: #1379b3;
+      --pro-purple: #8833ff;
+      --toast-dark: #1a1a1a;
+      --ok-bg: #e8f5e9;
+      --ok-border: #a5d6a7;
+      --ok-text: #2e7d32;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--parchment);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    a { color: var(--ddb-blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: "Roboto Mono", Consolas, monospace;
+      background: #efede7;
+      padding: 0.12rem 0.35rem;
+      border-radius: 3px;
+      font-size: 0.88em;
+    }
 
-	<title>Anvil — D&amp;D Beyond Homebrew Magic Item Importer</title>
-	<meta name="description" content="Paste plain-text 5e homebrew magic items and let Anvil automatically build the D&amp;D Beyond item, modifiers, charges, and custom spells in seconds." />
-	<link rel="canonical" href="https://designerofstuff.com/anvil/" />
-	<meta property="og:locale" content="en_US" />
-	<meta property="og:type" content="website" />
-	<meta property="og:title" content="Anvil — D&amp;D Beyond Homebrew Magic Item Importer" />
-	<meta property="og:description" content="Stop spending 15 minutes clicking through D&amp;D Beyond forms. Paste 5e magic item text and let Anvil auto-fill modifiers, charges, and custom spells." />
-	<meta property="og:url" content="https://designerofstuff.com/anvil/" />
-	<meta property="og:site_name" content="Glendon Gengel&#039;s Portfolio" />
-	<meta property="og:image" content="https://designerofstuff.com/wp-content/uploads/2026/12/anvil-finished-item.png" />
-	<meta property="og:image:type" content="image/png" />
-	<meta name="author" content="Glendon Gengel" />
-	<meta name="twitter:card" content="summary_large_image" />
-	<script type="application/ld+json">{"@context":"https:\/\/schema.org","@graph":[{"@type":"SoftwareApplication","name":"Anvil — D&D Beyond Homebrew Magic Item Importer","applicationCategory":"BrowserApplication","operatingSystem":"Chrome","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https:\/\/chromewebstore.google.com\/detail\/anvil-a-homebrew-dd-beyon\/dhfkoipncpnemdgbigibpfbfchhcplji","author":{"@type":"Person","name":"Glendon Gengel"}},{"@type":"WebPage","@id":"https:\/\/designerofstuff.com\/anvil\/","url":"https:\/\/designerofstuff.com\/anvil\/","name":"Anvil — D&D Beyond Homebrew Magic Item Importer","inLanguage":"en"}]}</script>
+    /* Standalone Header */
+    .anvil-nav {
+      background: var(--toast-dark);
+      border-bottom: 3px solid var(--ddb-red);
+      color: #f9f8f5;
+    }
+    .anvil-nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .anvil-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .anvil-brand:hover { text-decoration: none; }
+    .anvil-brand img {
+      width: 32px;
+      height: 32px;
+      image-rendering: pixelated;
+    }
+    .anvil-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .anvil-nav-links a {
+      color: #e6e4de;
+    }
+    .anvil-nav-links a:hover {
+      color: #ffffff;
+      text-decoration: none;
+    }
+    .anvil-nav-cta {
+      background: var(--ddb-blue);
+      color: #ffffff !important;
+      padding: 0.45rem 0.9rem;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .anvil-nav-cta:hover {
+      background: var(--ddb-blue-hover);
+    }
 
-<link rel='dns-prefetch' href='https://ajax.googleapis.com/' />
-<link rel='stylesheet' id='main-stylesheet-css' href='../wp-content/themes/Portfolio/assets/stylesheets/foundation.css' media='all' />
-<link rel='stylesheet' id='wp-block-paragraph-css' href='../wp-includes/blocks/paragraph/style.min.css' media='all' />
-<link rel='stylesheet' id='wp-block-heading-css' href='../wp-includes/blocks/heading/style.min.css' media='all' />
-<script id="jquery-js" src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.0/jquery.min.js?ver=2.1.0"></script>
-<link rel="icon" href="../wp-content/uploads/2017/11/cropped-logo-32x32.png" sizes="32x32" />
-<link rel="icon" href="../wp-content/uploads/2017/11/cropped-logo-192x192.png" sizes="192x192" />
-<link rel="apple-touch-icon" href="../wp-content/uploads/2017/11/cropped-logo-180x180.png" />
-<meta name="msapplication-TileImage" content="https://designerofstuff.com/wp-content/uploads/2017/11/cropped-logo-270x270.png" />
+    /* Main Container */
+    .anvil-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 3.5rem;
+    }
 
-<style>
-.anvil-hero {
-	background: linear-gradient(135deg, #1b1f27 0%, #2a2139 100%);
-	color: #f8f6f0;
-	border-radius: 10px;
-	padding: 2.25rem 2rem;
-	margin-bottom: 2rem;
-	box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
-}
-.anvil-hero h1 {
-	color: #ffffff;
-	margin-bottom: 0.75rem;
-	font-size: 2.1rem;
-	line-height: 1.2;
-}
-.anvil-hero p.anvil-lead {
-	color: #dcd8ce;
-	font-size: 1.1rem;
-	line-height: 1.6;
-	margin-bottom: 1.5rem;
-}
-.anvil-actions {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.75rem;
-	align-items: center;
-}
-.anvil-btn-primary {
-	display: inline-block;
-	background: #c53131;
-	color: #ffffff !important;
-	font-weight: 700;
-	padding: 0.85rem 1.4rem;
-	border-radius: 6px;
-	text-decoration: none;
-	transition: background 0.15s ease;
-}
-.anvil-btn-primary:hover {
-	background: #a52424;
-	color: #ffffff !important;
-}
-.anvil-btn-secondary {
-	display: inline-block;
-	background: rgba(255, 255, 255, 0.1);
-	color: #f8f6f0 !important;
-	border: 1px solid rgba(255, 255, 255, 0.25);
-	font-weight: 600;
-	padding: 0.85rem 1.25rem;
-	border-radius: 6px;
-	text-decoration: none;
-}
-.anvil-btn-secondary:hover {
-	background: rgba(255, 255, 255, 0.18);
-	color: #ffffff !important;
-}
-.anvil-subnav {
-	margin-top: 1rem;
-	font-size: 0.9rem;
-	color: #bdb7aa;
-}
-.anvil-subnav a {
-	color: #e6d7ff;
-	text-decoration: underline;
-}
-.anvil-grid {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-	gap: 1.15rem;
-	margin: 1.5rem 0 2rem;
-}
-.anvil-card {
-	background: #faf9f6;
-	border: 1px solid #e5e1d8;
-	border-radius: 8px;
-	padding: 1.25rem;
-}
-.anvil-card h3 {
-	font-size: 1.05rem;
-	margin-top: 0;
-	margin-bottom: 0.5rem;
-}
-.anvil-card p {
-	margin-bottom: 0;
-	font-size: 0.95rem;
-	color: #444;
-}
-.anvil-example {
-	background: #1e222a;
-	color: #e9edf5;
-	border-radius: 8px;
-	padding: 1.15rem 1.25rem;
-	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-	font-size: 0.88rem;
-	line-height: 1.55;
-	overflow-x: auto;
-	margin: 1rem 0 1.5rem;
-}
-.anvil-pricing {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-	gap: 1.25rem;
-	margin: 1.5rem 0 2rem;
-}
-.anvil-tier {
-	border: 1px solid #dedad0;
-	border-radius: 8px;
-	padding: 1.35rem;
-	background: #ffffff;
-}
-.anvil-tier.pro {
-	border-color: #7c3aed;
-	background: #fbf8ff;
-}
-.anvil-tier h3 {
-	margin-top: 0;
-}
-</style>
-				</head>
-	<body class="wp-singular post-template-default single single-post single-format-standard wp-theme-Portfolio offcanvas">
-	<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TK2BPCQ"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
-	
-	<div class="off-canvas-wrapper">
-		
-<nav class="mobile-off-canvas-menu off-canvas position-left" id="mobile-menu" data-off-canvas data-auto-focus="false" role="navigation">
- <div class="menu-header"><ul id="menu-menu" class="menu"><li id="menu-item-50" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-50"><a href="../index.html">Home/ Web Development</a></li>
-<li id="menu-item-49" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-49"><a href="../graphic-design.html">Graphic Design</a></li>
-<li id="menu-item-51" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-51"><a href="../about.html">About</a></li>
-<li id="menu-item-90" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-90"><a href="../contact/index.html">Contact</a></li>
-</ul></div></nav>
+    /* Hero */
+    .anvil-hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--ddb-red);
+      border-radius: 6px;
+      padding: 2rem;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+      margin-bottom: 2.5rem;
+    }
+    @media (max-width: 820px) {
+      .anvil-hero { grid-template-columns: 1fr; padding: 1.5rem; }
+    }
+    .anvil-badge {
+      display: inline-block;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.85rem;
+    }
+    .anvil-hero h1 {
+      margin: 0 0 0.85rem;
+      font-size: 2rem;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .anvil-hero p {
+      margin: 0 0 1.35rem;
+      color: var(--muted);
+      font-size: 1.03rem;
+    }
+    .anvil-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--ddb-blue);
+      color: #ffffff !important;
+      padding: 0.8rem 1.35rem;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+    }
+    .btn-primary:hover { background: var(--ddb-blue-hover); text-decoration: none; }
+    .btn-secondary {
+      display: inline-block;
+      background: #ffffff;
+      color: var(--ddb-blue) !important;
+      border: 1px solid var(--ddb-blue);
+      padding: 0.75rem 1.15rem;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .btn-secondary:hover { background: #f0f8fc; text-decoration: none; }
+    .anvil-hero-meta {
+      margin-top: 0.9rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
 
-<div class="off-canvas-content" data-off-canvas-content>
-	
-	<header class="site-header hide-for-large" role="banner">
-		<div class="site-title-bar title-bar " >
-			<div class="title-bar-left">
-				<button class="menu-icon" type="button" data-toggle="mobile-menu"></button>
-			</div>
-		</div>
-	</header>
+    /* Mockup Card matching popup.css */
+    .popup-preview {
+      background: var(--parchment);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+    .popup-preview-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ddb-red);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 2px solid var(--divider);
+      padding-bottom: 0.4rem;
+      margin: 0 0 0.65rem;
+    }
+    .popup-preview pre {
+      margin: 0 0 0.75rem;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.75rem;
+      font-family: "Roboto Mono", Consolas, monospace;
+      font-size: 0.76rem;
+      line-height: 1.45;
+      color: var(--ink);
+      white-space: pre-wrap;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .popup-preview-btn {
+      display: block;
+      text-align: center;
+      background: var(--ddb-blue);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      padding: 0.6rem;
+      border-radius: 4px;
+    }
+    .popup-preview-toast {
+      margin-top: 0.65rem;
+      background: var(--toast-dark);
+      color: #e8e8e8;
+      border-left: 4px solid #c9303f;
+      border-radius: 4px;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
 
-	<section class="container">
-		
-		<div class="desk-nav show-for-large">
-<div class="menu-header"><ul id="menu-menu-1" class="menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-50"><a href="../index.html">Home/ Web Development</a></li>
-<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-49"><a href="../graphic-design.html">Graphic Design</a></li>
-<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-51"><a href="../about.html">About</a></li>
-<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-90"><a href="../contact/index.html">Contact</a></li>
-</ul></div>	
-</div>
+    /* Section Headers matching popup.css h2 */
+    .section-title {
+      margin: 2.25rem 0 1rem;
+      font-size: 1.15rem;
+      color: var(--ddb-red);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      border-bottom: 2px solid var(--divider);
+      padding-bottom: 0.45rem;
+    }
 
-<div class="row hero-head">
-<div class="column small-12">
-<a href="../index.html">
-    <img src="../wp-content/themes/Portfolio/assets/images/logo2.png" class="logo" alt="Glendon Gengel's Design and Development Work">
-</a>
-</div>
-</div>
+    /* Feature Grid */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--ddb-blue);
+      border-radius: 4px;
+      padding: 1.1rem 1.15rem;
+    }
+    .info-card h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+    .info-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
 
-	<div class="row" role="main">
-		<div class="column small-12"> 
-			<div class="fp-intro">
-				<div class="post-anvil page type-page status-publish hentry" id="post-anvil-product">
-					<div class="entry-content">
+    /* Screenshot showcase */
+    .screenshot-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+    .screenshot-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+      border: 1px solid var(--divider);
+    }
+    .screenshot-caption {
+      margin: 0.65rem 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
 
-						<div class="anvil-hero">
-							<h1>Anvil: D&amp;D Beyond Magic Item Importer</h1>
-							<p class="anvil-lead">Stop spending 15 minutes clicking through D&amp;D Beyond&rsquo;s homebrew forms for every magic item. Paste standard 5e plain text and let Anvil auto-fill basic info, modifiers, charges, and custom spells in seconds.</p>
-							<div class="anvil-actions">
-								<a class="anvil-btn-primary" href="https://chromewebstore.google.com/detail/anvil-a-homebrew-dd-beyon/dhfkoipncpnemdgbigibpfbfchhcplji" target="_blank" rel="noopener">Install Free on Chrome Web Store</a>
-								<a class="anvil-btn-secondary" href="support/index.html">Support &amp; FAQ</a>
-							</div>
-							<div class="anvil-subnav">
-								100% local in your browser &middot; 3 free imports/day &middot; <a href="../anvil-dndbeyond-item-importer/index.html">Read the technical deep dive &rarr;</a>
-							</div>
-						</div>
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.15rem;
+    }
+    .step-num {
+      display: inline-block;
+      background: var(--ddb-red);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.18rem 0.5rem;
+      border-radius: 3px;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .step-card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1rem;
+    }
+    .step-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
 
-						<h2>Why DMs &amp; Worldbuilders Use Anvil</h2>
-						<div class="anvil-grid">
-							<div class="anvil-card">
-								<h3>1. Paste Any 5e Item Text</h3>
-								<p>Bring items from campaign notes, PDFs, Reddit, or AI drafts. Supports Markdown (<code>**bold**</code>, <code>*italics*</code>) and converts it cleanly to D&amp;D Beyond rich text.</p>
-							</div>
-							<div class="anvil-card">
-								<h3>2. Auto-Configured Modifiers</h3>
-								<p>Detects <code>+1/+2/+3</code> attack, damage, and AC bonuses, damage resistances, and ability score overrides (e.g., <em>Strength score becomes 21</em>) and adds them natively.</p>
-							</div>
-							<div class="anvil-card">
-								<h3>3. Charges &amp; Custom Spells</h3>
-								<p>Automatically sets charge pools, dawn/rest resets, and builds custom spells for unique charge-based item abilities using a one-click placeholder subclass.</p>
-							</div>
-							<div class="anvil-card">
-								<h3>4. Runs Locally &amp; Privately</h3>
-								<p>No external servers reading your homebrew lore or D&amp;D Beyond credentials. Everything runs inside your active D&amp;D Beyond tab.</p>
-							</div>
-						</div>
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.15rem;
+    }
+    .tier-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.35rem;
+    }
+    .tier-card.pro {
+      border-color: var(--pro-purple);
+      border-top: 4px solid var(--pro-purple);
+      background: #fcfaff;
+    }
+    .tier-card h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1.15rem;
+    }
+    .tier-card.pro h3 { color: var(--pro-purple); }
+    .tier-card ul {
+      margin: 0.75rem 0 1.1rem;
+      padding-left: 1.2rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
 
-						<h2>See What Anvil Builds From Plain Text</h2>
-						<p>Paste a statblock like this into the Anvil popup:</p>
-						<pre class="anvil-example">Aegis of the Stormcaller
+    /* Standalone Footer */
+    .anvil-footer {
+      background: var(--toast-dark);
+      color: #bdbab2;
+      border-top: 3px solid var(--ddb-red);
+      padding: 1.5rem 1.25rem;
+      font-size: 0.88rem;
+    }
+    .anvil-footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .anvil-footer a {
+      color: #e6e4de;
+    }
+    .anvil-footer-links {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TK2BPCQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <header class="anvil-nav">
+    <div class="anvil-nav-inner">
+      <a class="anvil-brand" href="./">
+        <img src="anvil-icon.png" alt="Anvil icon" />
+        <span>Anvil</span>
+      </a>
+      <nav class="anvil-nav-links" aria-label="Anvil navigation">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#pricing">Free &amp; Pro</a>
+        <a href="support/">Support &amp; FAQ</a>
+        <a class="anvil-nav-cta" href="https://chromewebstore.google.com/detail/anvil-a-homebrew-dd-beyon/dhfkoipncpnemdgbigibpfbfchhcplji" target="_blank" rel="noopener">Add to Chrome</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="anvil-wrap">
+    <section class="anvil-hero">
+      <div>
+        <span class="anvil-badge">Chrome Extension &bull; 100% Local in Browser</span>
+        <h1>Turn 5e Magic Item Text into D&amp;D Beyond Homebrew in Seconds</h1>
+        <p>Stop spending 15 minutes clicking through D&amp;D Beyond&rsquo;s homebrew forms for every item. Paste plain 5e text and let Anvil auto-fill basic info, modifiers, charges, and custom spells automatically.</p>
+        <div class="anvil-cta-row">
+          <a class="btn-primary" href="https://chromewebstore.google.com/detail/anvil-a-homebrew-dd-beyon/dhfkoipncpnemdgbigibpfbfchhcplji" target="_blank" rel="noopener">Install Free on Chrome Web Store</a>
+          <a class="btn-secondary" href="support/">Support &amp; FAQ</a>
+        </div>
+        <div class="anvil-hero-meta">3 free imports/day &middot; Works directly on <code>dndbeyond.com</code> &middot; No account or external server required</div>
+      </div>
+
+      <div class="popup-preview" aria-label="Anvil extension preview">
+        <div class="popup-preview-title">Import Magic Item</div>
+        <pre>Aegis of the Stormcaller
 Weapon (warhammer), legendary (requires attunement)
 
-This magnificent warhammer crackles with barely contained lightning. While holding it, you gain a +2 bonus to attack and damage rolls made with this magic weapon. In addition, you gain resistance to lightning damage and your Strength score becomes 21, unless it is already higher.
+You gain a +2 bonus to attack and damage rolls made with this magic weapon, resistance to lightning damage, and your Strength score becomes 21.
 
 The hammer holds 5 charges and regains 1d4 + 1 expended charges daily at dawn.
 
-**Thunderous Rebuke.** As a reaction when you are hit by a melee attack, you can expend 1 charge to unleash a thunderous blast...</pre>
+**Thunderous Rebuke.** As a reaction, expend 1 charge...</pre>
+        <div class="popup-preview-btn">Start Full Import</div>
+        <div class="popup-preview-toast">Anvil: Added 3 modifiers &amp; 2 custom spells &mdash; Import Complete!</div>
+      </div>
+    </section>
 
-						<p>Anvil walks through D&amp;D Beyond&rsquo;s <code>/create</code>, <code>/edit</code>, and <code>/modifier/create/</code> pages automatically—leaving you with a finished, character-sheet-ready item:</p>
+    <h2 class="section-title" id="features">What Anvil Automates</h2>
+    <div class="feature-grid">
+      <div class="info-card">
+        <h3>Plain-Text &amp; Markdown</h3>
+        <p>Paste statblocks from notes, PDFs, Reddit, or AI drafts. Converts <code>**bold**</code> and <code>*italics*</code> into clean D&amp;D Beyond rich text.</p>
+      </div>
+      <div class="info-card">
+        <h3>Native Modifiers</h3>
+        <p>Detects <code>+1/+2/+3</code> attack, damage, and AC bonuses, damage resistances, and stat overrides (e.g., <em>Strength score becomes 21</em>).</p>
+      </div>
+      <div class="info-card">
+        <h3>Charges &amp; Custom Spells</h3>
+        <p>Configures charge pools, dawn/rest resets, and creates custom spells for charge-based abilities using a one-click Artificer placeholder subclass.</p>
+      </div>
+      <div class="info-card">
+        <h3>Edge-Case Intercept</h3>
+        <p>If your item includes a mechanic D&amp;D Beyond can&rsquo;t natively automate, Anvil pauses cleanly so you can decide how to handle it.</p>
+      </div>
+    </div>
 
-						<figure class="wp-block-image size-large">
-							<a href="../wp-content/uploads/2026/12/anvil-finished-item.png"><img decoding="async" src="../wp-content/uploads/2026/12/anvil-finished-item.png" alt="Finished Aegis of the Stormcaller magic item in D&amp;D Beyond with auto-populated modifiers and custom spells" /></a>
-						</figure>
+    <div class="screenshot-box">
+      <img src="../wp-content/uploads/2026/12/anvil-finished-item.png" alt="Finished Aegis of the Stormcaller magic item in D&amp;D Beyond with auto-populated modifiers and custom spells" />
+      <p class="screenshot-caption">Result in D&amp;D Beyond: <strong>Bonus - Magic (+2)</strong>, <strong>Set - Strength Score (21)</strong>, <strong>Resistance - Lightning</strong>, and <strong>2 custom charge-based spells</strong> configured automatically.</p>
+    </div>
 
-						<h2>Getting Started in 3 Steps</h2>
-						<ol>
-							<li><strong>Install &amp; Pin:</strong> Add <a href="https://chromewebstore.google.com/detail/anvil-a-homebrew-dd-beyon/dhfkoipncpnemdgbigibpfbfchhcplji" target="_blank" rel="noopener">Anvil from the Chrome Web Store</a> and pin it to your Chrome toolbar.</li>
-							<li><strong>One-Time Subclass Setup:</strong> Click the Anvil icon and press <strong>Initialize Subclass</strong>. Anvil creates a hidden <em>Artificer - Item Abilities</em> placeholder subclass so your items can hold custom spells.</li>
-							<li><strong>Paste &amp; Import:</strong> Open D&amp;D Beyond&rsquo;s <a href="https://www.dndbeyond.com/homebrew/creations/create-magic-item/create" target="_blank" rel="noopener">Create a Magic Item</a> page, paste your item text, and click <strong>Start Full Import</strong>. Hands off the mouse until you see <em>Import Complete!</em></li>
-						</ol>
+    <h2 class="section-title" id="how-it-works">How It Works in 3 Steps</h2>
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-num">Step 1</span>
+        <h3>Install &amp; Pin</h3>
+        <p>Add <a href="https://chromewebstore.google.com/detail/anvil-a-homebrew-dd-beyon/dhfkoipncpnemdgbigibpfbfchhcplji" target="_blank" rel="noopener">Anvil from the Chrome Web Store</a> and pin it to your Chrome toolbar.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">Step 2</span>
+        <h3>Initialize Subclass</h3>
+        <p>Click <strong>Initialize Subclass</strong> once so Anvil can create a hidden <em>Artificer - Item Abilities</em> container for custom item spells.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">Step 3</span>
+        <h3>Paste &amp; Import</h3>
+        <p>Open D&amp;D Beyond&rsquo;s magic item creator, paste your item text, click <strong>Start Full Import</strong>, and let Anvil drive the forms.</p>
+      </div>
+    </div>
 
-						<h2>Free vs. Anvil Pro</h2>
-						<div class="anvil-pricing">
-							<div class="anvil-tier">
-								<h3>Free</h3>
-								<p><strong>3 magic item imports per day</strong>—all features included (modifiers, charges, custom spells, Markdown). Great for weekly sessions.</p>
-								<p><a href="https://chromewebstore.google.com/detail/anvil-a-homebrew-dd-beyon/dhfkoipncpnemdgbigibpfbfchhcplji" target="_blank" rel="noopener">Install Free &rarr;</a></p>
-							</div>
-							<div class="anvil-tier pro">
-								<h3>Anvil Pro</h3>
-								<p><strong>Unlimited daily imports</strong> with a one-time license key—ideal for worldbuilders, DMs prepping full campaigns, or bulk-migrating homebrew libraries.</p>
-								<p><a href="https://dicecraft46.gumroad.com/l/anvil-pro-importer" target="_blank" rel="noopener">Get a License Key on Gumroad &rarr;</a></p>
-							</div>
-						</div>
+    <h2 class="section-title" id="pricing">Free vs. Anvil Pro</h2>
+    <div class="pricing-grid">
+      <div class="tier-card">
+        <h3>Anvil Free</h3>
+        <p>Everything you need for weekly sessions.</p>
+        <ul>
+          <li>3 full magic item imports per day</li>
+          <li>Modifiers, charges, Markdown &amp; custom spells</li>
+          <li>100% local browser execution</li>
+        </ul>
+        <a class="btn-secondary" href="https://chromewebstore.google.com/detail/anvil-a-homebrew-dd-beyon/dhfkoipncpnemdgbigibpfbfchhcplji" target="_blank" rel="noopener">Install Free</a>
+      </div>
+      <div class="tier-card pro">
+        <h3>&#128142; Anvil Pro</h3>
+        <p>Built for worldbuilders and campaign prep.</p>
+        <ul>
+          <li><strong>Unlimited</strong> daily magic item imports</li>
+          <li>Instant license key activation in the popup</li>
+          <li>Supports ongoing Anvil updates</li>
+        </ul>
+        <a class="btn-primary" href="https://dicecraft46.gumroad.com/l/anvil-pro-importer" target="_blank" rel="noopener">Get License Key on Gumroad</a>
+      </div>
+    </div>
+  </main>
 
-						<p>Need help, hit an edge case, or want to request a mechanic? Visit the <a href="support/index.html">Anvil Support &amp; FAQ page</a> or check out the <a href="../anvil-dndbeyond-item-importer/index.html">technical write-up</a>.</p>
-
-					</div>
-					<footer><p></p></footer>
-				</div>
-			</div>
-		</div>
-	</div>
-	</section>
-
-<div class="row site-foot">
-	<div class="column small-12">
-		<p>Website copyright 2026. All rights reser-- Nah, I'm just playing with ya, the whole thing is up on an open repo on <a href="https://github.com/haa-gg/TastesLikeNeonThrashMetal">github!</a></p>
-		<p>Feel free to use it, break it, fix it, trash it, change it, mail, upgrate it.</p>
-	</div>
-</div>
-
-		</div><!-- Close off-canvas content -->
-	</div><!-- Close off-canvas wrapper -->
-
-<script id="foundation-js" src="../wp-content/themes/Portfolio/assets/javascript/foundation.js"></script>
+  <footer class="anvil-footer">
+    <div class="anvil-footer-inner">
+      <div><strong>Anvil</strong> &mdash; Homebrew Magic Item Importer for D&amp;D Beyond (Unofficial fan tool, not affiliated with Wizards of the Coast).</div>
+      <div class="anvil-footer-links">
+        <a href="https://chromewebstore.google.com/detail/anvil-a-homebrew-dd-beyon/dhfkoipncpnemdgbigibpfbfchhcplji" target="_blank" rel="noopener">Chrome Web Store</a>
+        <a href="support/">Support &amp; FAQ</a>
+        <a href="support/#privacy">Privacy Policy</a>
+        <a href="https://github.com/haa-gg/anvil-releases" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
