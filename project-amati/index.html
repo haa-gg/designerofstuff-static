@@ -53,6 +53,21 @@
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
             line-height: 1.55;
         }
+        .amati-bg-watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-47%, -50%);
+            width: clamp(460px, 84vmin, 820px);
+            height: auto;
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 0;
+        }
+        main, footer {
+            position: relative;
+            z-index: 1;
+        }
         a { color: inherit; text-decoration: none; }
         .container { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
 
@@ -466,6 +481,7 @@
     </style>
 </head>
 <body>
+    <img class="amati-bg-watermark" src="crescent-lantern-iso.svg" alt="" aria-hidden="true" width="512" height="512" />
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TK2BPCQ"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>

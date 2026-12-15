@@ -84,7 +84,8 @@ header {
 }
 
 .brand-group {
-  display: flex;
+  display: inline-flex;
+  flex-direction: row;
   align-items: center;
   gap: 12px;
   flex-wrap: nowrap;
@@ -96,6 +97,7 @@ header {
   border-left: 1px solid var(--border);
   padding-left: 12px;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .nav-back:hover {
@@ -104,12 +106,14 @@ header {
 }
 
 .brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 12px;
   font-weight: 700;
   font-size: 1.25rem;
   color: var(--accent);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .brand img {
