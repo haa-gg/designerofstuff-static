@@ -27,9 +27,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 	<meta property="og:description" content="Software products built by Glendon Gengel: Project Amati, Anvil for D&amp;D Beyond, Stark PF2e Rules Lawyer, and Liar&#039;s Dice multiplayer." />
 	<meta property="og:url" content="https://designerofstuff.com/products/" />
 	<meta property="og:image" content="https://designerofstuff.com/project-amati/amati_demo_poster.jpg" />
+	<meta property="og:image:width" content="1920" />
+	<meta property="og:image:height" content="1116" />
 	<meta property="og:site_name" content="Glendon Gengel&#039;s Portfolio" />
 	<meta name="twitter:card" content="summary_large_image" />
-	<script type="application/ld+json">{"@context":"https:\/\/schema.org","@graph":[{"@type":"CollectionPage","@id":"https:\/\/designerofstuff.com\/products\/","url":"https:\/\/designerofstuff.com\/products\/","name":"Products - Glendon Gengel's Portfolio","inLanguage":"en"}]}</script>
+	<script type="application/ld+json">{"@context":"https:\/\/schema.org","@graph":[{"@type":"CollectionPage","@id":"https:\/\/designerofstuff.com\/products\/","url":"https:\/\/designerofstuff.com\/products\/","name":"Products - Glendon Gengel's Portfolio","inLanguage":"en","mainEntity":{"@id":"https:\/\/designerofstuff.com\/products\/#itemlist"}},{"@type":"ItemList","@id":"https:\/\/designerofstuff.com\/products\/#itemlist","itemListElement":[{"@type":"ListItem","position":1,"name":"Project Amati","url":"https:\/\/designerofstuff.com\/project-amati\/"},{"@type":"ListItem","position":2,"name":"Anvil: D&D Beyond Item Importer","url":"https:\/\/designerofstuff.com\/anvil\/"},{"@type":"ListItem","position":3,"name":"Stark: PF2e Rules Lawyer","url":"https:\/\/designerofstuff.com\/stark\/"},{"@type":"ListItem","position":4,"name":"Liar's Dice: Multiplayer Game","url":"https:\/\/designerofstuff.com\/liars-dice\/"}]},{"@type":"VideoObject","name":"Project Amati Live-Ops Split-Screen Demo","description":"Live Paper 1.21+ server running Project Amati at 20.0 TPS while spawning a flying Magic Carpet, M41 SPNKr Bazooka, and Goblin Army in one click.","thumbnailUrl":"https:\/\/designerofstuff.com\/project-amati\/amati_demo_poster.jpg","contentUrl":"https:\/\/designerofstuff.com\/project-amati\/amati_demo.mp4","uploadDate":"2026-12-12T12:14:00-06:00","duration":"PT60S"}]}</script>
 	<script>if (location.pathname.endsWith('/index.html')) history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash);</script>
 
 <link rel='dns-prefetch' href='https://ajax.googleapis.com/' />
@@ -143,7 +145,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     align-items: center;
     padding: 1.75rem;
   }
-  .product-media img {
+  .product-media img,
+  .product-media video {
     display: block;
     width: 100%;
     height: auto;
@@ -284,7 +287,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 			<h2 class="product-hero-title">Project Amati</h2>
 
 			<div class="product-hero-video" id="amati-hero-video-wrap">
-				<video id="amati-hero-video" controls playsinline preload="metadata" poster="../project-amati/amati_demo_poster.jpg">
+				<video id="amati-hero-video" controls playsinline preload="metadata" poster="../project-amati/amati_demo_poster.jpg" width="1920" height="1116">
 					<source src="../project-amati/amati_demo.mp4" type="video/mp4" />
 				</video>
 				<button id="amati-hero-play-btn" class="product-hero-play-btn" type="button" aria-label="Play Project Amati demo video">
@@ -319,7 +322,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 			<article class="product-row" id="anvil">
 				<div class="product-media">
 					<a href="../anvil/">
-						<img src="../anvil/anvil_install_step_3.gif" alt="Anvil Chrome extension autofilling D&amp;D Beyond's magic item form, modifiers, and custom spells in real time" loading="lazy" />
+						<video autoplay loop muted playsinline preload="metadata" poster="../anvil/anvil_install_step_3-poster.jpg" width="900" height="516" aria-label="Anvil Chrome extension autofilling D&amp;D Beyond's magic item form, modifiers, and custom spells in real time">
+							<source src="../anvil/anvil_install_step_3.mp4" type="video/mp4" />
+						</video>
 					</a>
 				</div>
 				<div class="product-info">
@@ -333,7 +338,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 			<article class="product-row product-row--reverse" id="stark">
 				<div class="product-media">
 					<a href="../stark/">
-						<img src="../stark/assets/stark_in_action_thumb.gif" alt="Stark AI Chrome Side Panel answering a Pathfinder 2e encounter question next to Pathbuilder 2e" loading="lazy" />
+						<video autoplay loop muted playsinline preload="metadata" poster="../stark/assets/stark_in_action_thumb-poster.jpg" width="640" height="350" aria-label="Stark AI Chrome Side Panel answering a Pathfinder 2e encounter question next to Pathbuilder 2e">
+							<source src="../stark/assets/stark_in_action_thumb.mp4" type="video/mp4" />
+						</video>
 					</a>
 				</div>
 				<div class="product-info">
@@ -347,7 +354,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 			<article class="product-row" id="liars-dice">
 				<div class="product-media">
 					<a href="../liars-dice/">
-						<img src="../liars-dice/assets/social-embed-animated-web-2.gif" alt="Liar's Dice by The Prohibition Court animated logo" loading="lazy" />
+						<video autoplay loop muted playsinline preload="metadata" poster="../liars-dice/assets/social-embed-animated-web-2-poster.jpg" width="1200" height="630" aria-label="Liar's Dice by The Prohibition Court animated logo">
+							<source src="../liars-dice/assets/social-embed-animated-web-2.mp4" type="video/mp4" />
+						</video>
 					</a>
 				</div>
 				<div class="product-info">

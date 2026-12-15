@@ -10,9 +10,20 @@
   <!-- End Google Tag Manager -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <title>Stark — Your Pathfinder 2e Rules Lawyer</title>
   <meta name="description" content="Stark is a local-first Chrome Side Panel AI assistant for Pathfinder 2e players and Game Masters. Integrates 1,580+ offline PF2e spells, 4,350+ feats, Pathbuilder 2e characters, and Google Docs campaign notes.">
   <link rel="canonical" href="https://designerofstuff.com/stark/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Stark — Your Pathfinder 2e Rules Lawyer">
+  <meta property="og:description" content="A fast, local-first Chrome Side Panel companion for Pathfinder 2e tables—combining offline rulebooks, Pathbuilder 2e character sheets, and Google Docs campaign notes.">
+  <meta property="og:url" content="https://designerofstuff.com/stark/">
+  <meta property="og:image" content="https://designerofstuff.com/wp-content/uploads/2026/12/stark-store-screenshot.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:site_name" content="Stark AI">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https:\/\/schema.org","@graph":[{"@type":"SoftwareApplication","name":"Stark: Your Pathfinder 2e Rules Lawyer","applicationCategory":"BrowserApplication","operatingSystem":"Chrome","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https:\/\/chromewebstore.google.com\/detail\/stark-your-pathfinder-2e\/egkcdliplfbfkbpjhcoefafabohgifpb","author":{"@type":"Person","name":"Glendon Gengel"},"image":"https:\/\/designerofstuff.com\/wp-content\/uploads\/2026\/12\/stark-store-screenshot.jpg"},{"@type":"HowTo","name":"How to Configure Stark for Pathfinder 2e","step":[{"@type":"HowToStep","position":1,"name":"Install & Open the Side Panel","text":"Install Stark from the Chrome Web Store, pin it to your Chrome toolbar, and open the Side Panel."},{"@type":"HowToStep","position":2,"name":"Sign In for Cross-Device Sync or Start Locally","text":"Sign in with Google to sync campaigns across machines or start locally in your browser."},{"@type":"HowToStep","position":3,"name":"Add a Gemini Key and Optional Fallback Providers","text":"Paste a free Gemini API key from Google AI Studio and optionally configure OpenRouter, Groq, or local LLM fallbacks."},{"@type":"HowToStep","position":4,"name":"Link Google Doc Notes & Pathbuilder 2e Characters","text":"Add your campaign Google Docs URLs and Pathbuilder 2e character JSON export URLs, then click Save & Start."}]}]}</script>
   <link rel="icon" type="image/png" href="assets/icon128.png">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -31,7 +42,7 @@
         <a href="../stark-tech/">Tech Overview</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
-        <a class="nav-cta" href="https://chromewebstore.google.com/detail/stark-pathfinder-2e-ai/egkcdliplfbfkbpjhcoefafabohgifpb" target="_blank" rel="noopener">Add to Chrome</a>
+        <a class="nav-cta" href="https://chromewebstore.google.com/detail/stark-your-pathfinder-2e/egkcdliplfbfkbpjhcoefafabohgifpb" target="_blank" rel="noopener">Add to Chrome</a>
       </nav>
     </div>
   </header>
@@ -44,7 +55,7 @@
         A fast, local-first Chrome Side Panel companion built for Pathfinder 2e tables — combining offline rulebooks, your party&rsquo;s Pathbuilder 2e character sheets, and your Google Docs campaign notes right beside your virtual tabletop.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/stark-pathfinder-2e-ai/egkcdliplfbfkbpjhcoefafabohgifpb" target="_blank" rel="noopener">
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/stark-your-pathfinder-2e/egkcdliplfbfkbpjhcoefafabohgifpb" target="_blank" rel="noopener">
           Install from Chrome Web Store
         </a>
         <a class="btn btn-secondary" href="#setup">Setup Directions</a>
@@ -54,7 +65,9 @@
 
     <section aria-label="Stark live demo">
       <div class="demo-frame">
-        <img src="assets/stark_in_action_1.gif" alt="Stark Chrome Side Panel answering a Pathfinder 2e encounter spell prep question next to a virtual tabletop">
+        <video autoplay loop muted playsinline preload="metadata" poster="assets/stark_in_action_1-poster.jpg" width="1100" height="602" aria-label="Stark Chrome Side Panel answering a Pathfinder 2e encounter spell prep question next to a virtual tabletop">
+          <source src="assets/stark_in_action_1.mp4" type="video/mp4">
+        </video>
         <div class="demo-caption">
           Stark running in the Chrome Side Panel — grounded directly in your Pathbuilder 2e character sheet and offline PF2e rulebooks.
         </div>
@@ -102,8 +115,10 @@
             <span class="step-badge">Step 1</span>
             <h3>Install &amp; Open the Side Panel</h3>
           </div>
-          <p>Install <a href="https://chromewebstore.google.com/detail/stark-pathfinder-2e-ai/egkcdliplfbfkbpjhcoefafabohgifpb" target="_blank" rel="noopener">Stark from the Chrome Web Store</a>, pin the purple crystal icon to your toolbar, and click it to open Stark in Chrome&rsquo;s Side Panel.</p>
-          <img class="step-media" src="assets/stark_config_1.gif" alt="Installing and pinning Stark in Chrome and opening the Side Panel" loading="lazy">
+          <p>Install <a href="https://chromewebstore.google.com/detail/stark-your-pathfinder-2e/egkcdliplfbfkbpjhcoefafabohgifpb" target="_blank" rel="noopener">Stark from the Chrome Web Store</a>, pin the purple crystal icon to your toolbar, and click it to open Stark in Chrome&rsquo;s Side Panel.</p>
+          <video class="step-media" autoplay loop muted playsinline preload="metadata" poster="assets/stark_config_1-poster.jpg" width="1100" height="602" aria-label="Installing and pinning Stark in Chrome and opening the Side Panel">
+            <source src="assets/stark_config_1.mp4" type="video/mp4">
+          </video>
         </article>
 
         <article class="step-card">
@@ -116,7 +131,9 @@
             <li><strong>Sign in with Google:</strong> Syncs your campaigns, Pathbuilder URLs, and API keys to your private profile so everything carries over when you switch computers.</li>
             <li><strong>Get started:</strong> Skip login and keep all settings strictly in your local browser storage.</li>
           </ul>
-          <img class="step-media" src="assets/stark_config_2.gif" alt="Signing in with Google for cross-device sync or starting locally" loading="lazy">
+          <video class="step-media" autoplay loop muted playsinline preload="metadata" poster="assets/stark_config_2-poster.jpg" width="1100" height="602" aria-label="Signing in with Google for cross-device sync or starting locally">
+            <source src="assets/stark_config_2.mp4" type="video/mp4">
+          </video>
         </article>
 
         <article class="step-card">
@@ -128,11 +145,15 @@
           <ul>
             <li>Want automatic backup if one provider hits a rate limit? Expand <strong>Advanced Settings (Fallback Providers)</strong> to drag-and-drop <strong>Google Gemini</strong>, <strong>OpenRouter</strong>, <strong>Groq</strong>, or <strong>Localhost (LM Studio / Ollama)</strong> in priority order.</li>
           </ul>
-          <img class="step-media" src="assets/stark_config_3.gif" alt="Creating a free Gemini API key in Google AI Studio and pasting it into Stark" loading="lazy">
+          <video class="step-media" autoplay loop muted playsinline preload="metadata" poster="assets/stark_config_3-poster.jpg" width="1100" height="602" aria-label="Creating a free Gemini API key in Google AI Studio and pasting it into Stark">
+            <source src="assets/stark_config_3.mp4" type="video/mp4">
+          </video>
           <div class="callout">
             <strong>Optional Fallback Stack:</strong> Expand <strong>Advanced Settings (Fallback Providers)</strong> to configure backup keys for OpenRouter, Groq, or a local LM Studio / Ollama server:
           </div>
-          <img class="step-media" src="assets/stark_config_3a.gif" alt="Configuring OpenRouter, Groq, and Localhost fallback AI providers in Stark Advanced Settings" loading="lazy">
+          <video class="step-media" autoplay loop muted playsinline preload="metadata" poster="assets/stark_config_3a-poster.jpg" width="1100" height="602" aria-label="Configuring OpenRouter, Groq, and Localhost fallback AI providers in Stark Advanced Settings">
+            <source src="assets/stark_config_3a.mp4" type="video/mp4">
+          </video>
         </article>
 
         <article class="step-card">
@@ -147,7 +168,9 @@
             <li><strong>Context Routing Mode:</strong> Use <strong>Smart Auto</strong> to keep token usage lean, <strong>Load All</strong> for full context, or <strong>Manual</strong> for per-message checkboxes.</li>
             <li>Click <strong>Save &amp; Start</strong> to enter chat.</li>
           </ul>
-          <img class="step-media" src="assets/stark_config_4.gif" alt="Linking Google Docs campaign notes and Pathbuilder 2e character JSON URLs in Stark" loading="lazy">
+          <video class="step-media" autoplay loop muted playsinline preload="metadata" poster="assets/stark_config_4-poster.jpg" width="1100" height="602" aria-label="Linking Google Docs campaign notes and Pathbuilder 2e character JSON URLs in Stark">
+            <source src="assets/stark_config_4.mp4" type="video/mp4">
+          </video>
         </article>
 
         <article class="step-card">
@@ -159,7 +182,9 @@
           <div class="callout">
             Curious how Stark&rsquo;s offline RAG pipeline and provider cascading work under the hood? Check out the <a href="../stark-tech/">Technical Overview</a>.
           </div>
-          <img class="step-media" src="assets/stark_in_action_1.gif" alt="Stark answering a Pathfinder 2e encounter prep question using local rules and Pathbuilder data" loading="lazy">
+          <video class="step-media" autoplay loop muted playsinline preload="metadata" poster="assets/stark_in_action_1-poster.jpg" width="1100" height="602" aria-label="Stark answering a Pathfinder 2e encounter prep question using local rules and Pathbuilder data">
+            <source src="assets/stark_in_action_1.mp4" type="video/mp4">
+          </video>
         </article>
       </div>
     </section>
@@ -167,11 +192,11 @@
     <section>
       <div class="screenshots">
         <figure>
-          <img src="assets/screenshot-chat.jpg" alt="Stark side panel chat interface">
+          <img src="assets/screenshot-chat.jpg" alt="Stark side panel chat interface" width="1280" height="800" loading="lazy">
           <figcaption>Ask rules, spell, or campaign lore questions right next to your VTT or notes.</figcaption>
         </figure>
         <figure>
-          <img src="assets/screenshot-settings.jpg" alt="Stark settings and campaign configuration">
+          <img src="assets/screenshot-settings.jpg" alt="Stark settings and campaign configuration" width="1280" height="800" loading="lazy">
           <figcaption>Connect Google Docs campaign notes, Pathbuilder character URLs, and AI providers.</figcaption>
         </figure>
       </div>
