@@ -23,7 +23,7 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/png" href="assets/dice-hero-v2.png" />
+  <link rel="icon" type="image/webp" href="assets/app-icon.webp" />
   <meta name="theme-color" content="#8B4513" />
   <script>if (location.pathname.endsWith('/index.html')) history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash);</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -85,6 +85,24 @@
       gap: 16px;
       height: 62px;
     }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .nav-back {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #cfc3a5;
+      border-left: 1px solid rgba(255, 215, 0, 0.28);
+      padding-left: 10px;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+    .nav-back:hover {
+      color: var(--color-gold);
+    }
     .brand {
       display: inline-flex;
       align-items: center;
@@ -97,7 +115,8 @@
     .brand img {
       width: 32px;
       height: 32px;
-      object-fit: contain;
+      object-fit: cover;
+      border-radius: 7px;
     }
     .nav-links {
       display: flex;
@@ -151,6 +170,16 @@
       font-size: 1.05rem;
       padding: 0.45rem 1.1rem;
       box-shadow: 0 3px 0 var(--color-wood-mid);
+    }
+    .btn-nautical--icon {
+      padding: 0.75rem 1.35rem;
+      min-width: 72px;
+      line-height: 1;
+    }
+    .btn-nautical--icon svg {
+      width: 28px;
+      height: 28px;
+      display: block;
     }
 
     /* Lobby Logo + CRT Scanlines matching src/components/GameBoard.css */
@@ -467,9 +496,17 @@
       .nav-links { display: none; }
     }
     @media (max-width: 640px) {
+      .container { padding: 0 14px; }
+      .topbar-inner { gap: 8px; }
+      .brand-group { gap: 8px; }
+      .brand { font-size: 1.22rem; gap: 7px; letter-spacing: 1.2px; }
+      .brand img { width: 26px; height: 26px; }
+      .nav-back { font-size: 0.74rem; padding-left: 8px; }
       .parchment-panel { padding: 1.5rem; }
       .highlights { grid-template-columns: 1fr; }
       .btn-nautical { font-size: 1.05rem; padding: 0.65rem 1.2rem; width: 100%; }
+      .btn-nautical--sm { width: auto; font-size: 0.92rem; padding: 0.38rem 0.8rem; white-space: nowrap; }
+      .btn-nautical--icon { width: auto; padding: 0.7rem 1.25rem; }
     }
   </style>
 </head>
@@ -479,10 +516,13 @@
 
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="#top">
-        <img src="assets/dice-hero-v2.png" alt="Liar's Dice icon" />
-        <span>Liar&#39;s Dice</span>
-      </a>
+      <div class="brand-group">
+        <a class="brand" href="#top">
+          <img src="assets/app-icon.webp" alt="Liar's Dice icon" width="32" height="32" />
+          <span>Liar&#39;s Dice</span>
+        </a>
+        <a class="nav-back" href="../products/">&larr; Products</a>
+      </div>
       <nav class="nav-links" aria-label="Liar's Dice navigation">
         <a href="#how-to-play">How to Play</a>
         <a href="#features">Cheats &amp; Tabletop</a>
@@ -508,9 +548,25 @@
           Whether you&#39;re settling a dispute at the tavern, killing time with friends, or running a rogue through a rigged bar game at your D&amp;D table, this classic cutthroat game of strategy, probability, and pure deception is just the ticket. Shake your cup, peek at your dice, bid high, and survive to be the last captain standing.
         </p>
         <div class="hero-actions">
-          <a class="btn-nautical" href="https://haa-gg.github.io/Liars-Dice/" target="_blank" rel="noopener">Play in Browser</a>
-          <a class="btn-nautical" href="https://apps.apple.com/us/app/liars-dice-by-tpc/id6776034688" target="_blank" rel="noopener">iOS App Store</a>
-          <a class="btn-nautical" href="https://play.google.com/store/apps/details?id=com.haagg.liarsdice&amp;hl=en_US" target="_blank" rel="noopener">Google Play</a>
+          <a class="btn-nautical btn-nautical--icon" href="https://haa-gg.github.io/Liars-Dice/" target="_blank" rel="noopener" aria-label="Play in Browser (Chrome)" title="Play in Browser">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" />
+              <circle cx="12" cy="12" r="3.6" fill="currentColor" stroke="none" />
+              <line x1="12" y1="8.4" x2="20.2" y2="8.4" />
+              <line x1="8.9" y1="13.8" x2="4.8" y2="6.7" />
+              <line x1="15.1" y1="13.8" x2="11" y2="20.9" />
+            </svg>
+          </a>
+          <a class="btn-nautical btn-nautical--icon" href="https://apps.apple.com/us/app/liars-dice-by-tpc/id6776034688" target="_blank" rel="noopener" aria-label="Download on iOS App Store" title="iOS App Store">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z" />
+            </svg>
+          </a>
+          <a class="btn-nautical btn-nautical--icon" href="https://play.google.com/store/apps/details?id=com.haagg.liarsdice&amp;hl=en_US" target="_blank" rel="noopener" aria-label="Get it on Android (Google Play)" title="Google Play">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396" />
+            </svg>
+          </a>
         </div>
         <div class="hero-meta">
           No sign-ups, no log-ins, and your gameplay never touches a server &bull; <a class="inline-link" href="https://github.com/haa-gg/Liars-Dice" target="_blank" rel="noopener">Open Source on GitHub (Apache 2.0)</a>
@@ -617,9 +673,25 @@
         <h2 style="font-size:2rem;margin-bottom:8px;color:var(--color-blood);">Ready to Call Their Bluff?</h2>
         <p style="margin:0 auto 1.4rem;max-width:560px;">Fire up a New Table right in your browser, grab it on your phone, or peek under the hood at the WebRTC architecture.</p>
         <div class="hero-actions" style="margin-bottom:0;">
-          <a class="btn-nautical" href="https://haa-gg.github.io/Liars-Dice/" target="_blank" rel="noopener">Launch Web App</a>
-          <a class="btn-nautical" href="https://apps.apple.com/us/app/liars-dice-by-tpc/id6776034688" target="_blank" rel="noopener">iOS App Store</a>
-          <a class="btn-nautical" href="https://play.google.com/store/apps/details?id=com.haagg.liarsdice&amp;hl=en_US" target="_blank" rel="noopener">Google Play</a>
+          <a class="btn-nautical btn-nautical--icon" href="https://haa-gg.github.io/Liars-Dice/" target="_blank" rel="noopener" aria-label="Play in Browser (Chrome)" title="Play in Browser">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" />
+              <circle cx="12" cy="12" r="3.6" fill="currentColor" stroke="none" />
+              <line x1="12" y1="8.4" x2="20.2" y2="8.4" />
+              <line x1="8.9" y1="13.8" x2="4.8" y2="6.7" />
+              <line x1="15.1" y1="13.8" x2="11" y2="20.9" />
+            </svg>
+          </a>
+          <a class="btn-nautical btn-nautical--icon" href="https://apps.apple.com/us/app/liars-dice-by-tpc/id6776034688" target="_blank" rel="noopener" aria-label="Download on iOS App Store" title="iOS App Store">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z" />
+            </svg>
+          </a>
+          <a class="btn-nautical btn-nautical--icon" href="https://play.google.com/store/apps/details?id=com.haagg.liarsdice&amp;hl=en_US" target="_blank" rel="noopener" aria-label="Get it on Android (Google Play)" title="Google Play">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396" />
+            </svg>
+          </a>
           <a class="btn-nautical" href="../liars-dice-a-cross-platform-multiplayer-game/">Tech Deep-Dive</a>
         </div>
       </div>

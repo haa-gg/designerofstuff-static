@@ -79,6 +79,24 @@
       gap: 1rem;
       flex-wrap: wrap;
     }
+    .anvil-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: nowrap;
+    }
+    .anvil-back {
+      color: #bdbab2;
+      font-size: 0.82rem;
+      font-weight: 500;
+      border-left: 1px solid rgba(255, 255, 255, 0.22);
+      padding-left: 0.75rem;
+      white-space: nowrap;
+    }
+    .anvil-back:hover {
+      color: #ffffff;
+      text-decoration: none;
+    }
     .anvil-brand {
       display: flex;
       align-items: center;
@@ -124,6 +142,10 @@
       background: var(--ddb-blue-hover);
     }
 
+    @media (max-width: 640px) {
+      .anvil-nav-inner { padding: 0.7rem 1rem; gap: 0.65rem; }
+      .anvil-nav-links { gap: 0.55rem 0.9rem; font-size: 0.84rem; }
+    }
     /* Main Container */
     .anvil-wrap {
       max-width: 1040px;
@@ -398,10 +420,13 @@
 
   <header class="anvil-nav">
     <div class="anvil-nav-inner">
-      <a class="anvil-brand" href="https://designerofstuff.com/anvil/">
-        <img src="https://designerofstuff.com/anvil/anvil-icon.png" alt="Anvil icon" />
-        <span>Anvil</span>
-      </a>
+      <div class="anvil-brand-group">
+        <a class="anvil-brand" href="https://designerofstuff.com/anvil/">
+          <img src="https://designerofstuff.com/anvil/anvil-icon.png" alt="Anvil icon" />
+          <span>Anvil</span>
+        </a>
+        <a class="anvil-back" href="../products/">&larr; Products</a>
+      </div>
       <nav class="anvil-nav-links" aria-label="Anvil navigation">
         <a href="https://designerofstuff.com/anvil/#features">Features</a>
         <a href="https://designerofstuff.com/anvil/#how-it-works">How It Works</a>

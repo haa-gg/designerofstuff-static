@@ -72,6 +72,24 @@
             height: 64px;
             gap: 16px;
         }
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+        .nav-back {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            border-left: 1px solid var(--border);
+            padding-left: 12px;
+            white-space: nowrap;
+            transition: color 0.15s ease;
+        }
+        .nav-back:hover {
+            color: var(--heading);
+        }
         .logo {
             font-weight: 800;
             font-size: 19px;
@@ -437,6 +455,14 @@
             }
             .nav-links { display: none; }
         }
+        @media (max-width: 640px) {
+            .container { padding: 0 14px; }
+            .nav-inner { gap: 8px; }
+            .brand-group { gap: 8px; }
+            .logo { font-size: 16px; gap: 6px; white-space: nowrap; }
+            .nav-back { font-size: 11.5px; padding-left: 8px; }
+            .nav .btn-primary { padding: 8px 12px; font-size: 12px; white-space: nowrap; }
+        }
     </style>
 </head>
 <body>
@@ -447,7 +473,10 @@
 
     <nav class="nav">
         <div class="container nav-inner">
-            <a class="logo" href="#top"><span class="logo-dot"></span><span>Project <span class="brand-accent">Amati</span></span></a>
+            <div class="brand-group">
+                <a class="logo" href="#top"><span class="logo-dot"></span><span>Project <span class="brand-accent">Amati</span></span></a>
+                <a class="nav-back" href="../products/">&larr; Products</a>
+            </div>
             <div class="nav-links">
                 <a href="#demo">Demo</a>
                 <a href="#architecture">Safety Harness</a>

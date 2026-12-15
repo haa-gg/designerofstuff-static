@@ -78,8 +78,29 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   padding: 14px 0;
-  gap: 16px;
+  gap: 12px 16px;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+
+.nav-back {
+  font-size: 0.85rem;
+  color: var(--muted);
+  border-left: 1px solid var(--border);
+  padding-left: 12px;
+  white-space: nowrap;
+}
+
+.nav-back:hover {
+  color: var(--accent-link);
+  text-decoration: none;
 }
 
 .brand {
@@ -99,9 +120,24 @@ header {
 
 .nav-links {
   display: flex;
-  gap: 20px;
+  align-items: center;
+  gap: 18px;
   font-size: 1rem;
   flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 16px;
+  }
+  .nav {
+    padding: 12px 0;
+    gap: 10px;
+  }
+  .nav-links {
+    gap: 8px 14px;
+    font-size: 0.88rem;
+  }
 }
 
 .nav-links a {
