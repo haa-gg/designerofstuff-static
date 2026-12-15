@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-TK2BPCQ');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <title>Liar&#39;s Dice by TPC — Multiplayer Pirate Bluffing Game</title>
+  <meta name="description" content="Gather your crew, roll the bones, and test your poker face in Liar's Dice by TPC! Play free in your browser, on iOS, or on Android with peer-to-peer WebRTC multiplayer and zero servers required." />
+  <link rel="canonical" href="https://designerofstuff.com/liars-dice/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Liar's Dice by TPC — Multiplayer Pirate Bluffing Game" />
+  <meta property="og:description" content="A classic cutthroat game of strategy, probability, and pure deception—peer-to-peer in your browser, on iOS, and on Android with zero accounts required." />
+  <meta property="og:url" content="https://designerofstuff.com/liars-dice/" />
+  <meta property="og:image" content="https://designerofstuff.com/liars-dice/assets/social-embed-animated-web-2.gif" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="assets/dice-hero-v2.png" />
+  <meta name="theme-color" content="#8B4513" />
+  <script>if (location.pathname.endsWith('/index.html')) history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash);</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Pirata+One&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"VideoGame","name":"Liar's Dice by TPC","genre":"Multiplayer Bluffing Dice Game","operatingSystem":"Web, iOS, Android","author":{"@type":"Person","name":"Glendon Gengel"},"url":"https:\/\/haa-gg.github.io\/Liars-Dice\/"}</script>
+  <style>
+    :root {
+      --color-sand: #d2b48c;
+      --color-wood-dark: #3e2723;
+      --color-wood-mid: #5d4037;
+      --color-ocean-dark: #1a2a3a;
+      --color-parchment: #f4ecd8;
+      --color-ink: #2c2c2c;
+      --color-gold: #ffd700;
+      --color-blood: #8b0000;
+      --color-ocean: #00aaff;
+      --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-header: 'Pirata One', Georgia, serif;
+      --shadow-deep: 0 10px 30px rgba(0, 0, 0, 0.8);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--color-ocean-dark);
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+        url('assets/dark-wood.png');
+      color: var(--color-parchment);
+      font-family: var(--font-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    h1, h2, h3 {
+      font-family: var(--font-header), serif;
+      letter-spacing: 2px;
+      margin-top: 0;
+    }
+
+    /* Sticky Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(18, 12, 10, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 62px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-header);
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+      color: var(--color-gold);
+    }
+    .brand img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--color-parchment);
+      opacity: 0.9;
+    }
+    .nav-links a:hover { color: var(--color-gold); }
+
+    /* Signature Nautical Buttons matching src/index.css */
+    .btn-nautical {
+      background: var(--color-wood-dark);
+      color: var(--color-gold);
+      border: 2px solid var(--color-gold);
+      padding: 0.8rem 1.6rem;
+      font-family: var(--font-header);
+      font-size: 1.25rem;
+      letter-spacing: 1.2px;
+      cursor: pointer;
+      transition: all 0.2s ease-out;
+      box-shadow: 0 5px 0 var(--color-wood-mid);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+    }
+    .btn-nautical:hover {
+      background: var(--color-wood-mid);
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 var(--color-wood-dark);
+    }
+    .btn-nautical:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--color-wood-dark);
+    }
+    .btn-nautical--gold {
+      background: var(--color-gold);
+      color: var(--color-wood-dark);
+      border-color: var(--color-wood-dark);
+      box-shadow: 0 5px 0 #8b6f4e;
+    }
+    .btn-nautical--gold:hover {
+      background: #ffe347;
+      box-shadow: 0 7px 0 #6d553a;
+    }
+    .btn-nautical--sm {
+      font-size: 1.05rem;
+      padding: 0.45rem 1.1rem;
+      box-shadow: 0 3px 0 var(--color-wood-mid);
+    }
+
+    /* Lobby Logo + CRT Scanlines matching src/components/GameBoard.css */
+    .logo-container {
+      max-width: 580px;
+      margin: 28px auto 24px;
+      text-align: center;
+    }
+    .scanlines-1 {
+      overflow: hidden;
+      position: relative;
+    }
+    .scanlines-1:before,
+    .scanlines-1:after {
+      display: block;
+      pointer-events: none;
+      content: "";
+      position: absolute;
+      mix-blend-mode: multiply;
+    }
+    .scanlines-1:before {
+      width: 100%;
+      height: 1px;
+      z-index: 10;
+      background: rgba(0, 0, 0, 0.3);
+      opacity: 0.35;
+      animation: scanline-1 6s linear infinite;
+    }
+    .scanlines-1:after {
+      top: -4px;
+      right: 0;
+      bottom: -4px;
+      left: 0;
+      z-index: 10;
+      background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.3) 51%);
+      background-size: 100% 4px;
+      animation: scanlinesAnim-1 0.05s linear infinite;
+      will-change: transform;
+    }
+    @keyframes scanline-1 {
+      0% { transform: translate3d(0, 200000%, 0); }
+    }
+    @keyframes scanlinesAnim-1 {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(4px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scanlines-1:before, .scanlines-1:after { animation: none !important; }
+    }
+    .logo-clear {
+      display: block;
+      width: 90%;
+      max-width: 500px;
+      height: auto;
+      margin: 0 auto;
+    }
+    .logo-tagline {
+      margin-top: 6px;
+      font-style: italic;
+      opacity: 0.82;
+      color: var(--color-parchment);
+      font-size: 1rem;
+    }
+
+    /* Parchment Panels matching src/index.css */
+    .parchment-panel {
+      background: var(--color-parchment);
+      color: var(--color-ink);
+      padding: 2.35rem;
+      border-radius: 4px;
+      box-shadow: var(--shadow-deep), inset 0 0 50px rgba(0, 0, 0, 0.2);
+      border: 1px solid #dcd3b6;
+      position: relative;
+      overflow: hidden;
+    }
+    .parchment-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.15;
+      background-image: var(--bg-stain, url('assets/bg-distress-2.png'));
+      background-size: 100% 100%;
+      background-position: center;
+    }
+    .parchment-panel > * { position: relative; z-index: 1; }
+    .parchment-panel h1 { color: var(--color-blood); }
+    .parchment-panel h2,
+    .parchment-panel h3 { color: var(--color-ocean-dark); }
+    .parchment-panel a.inline-link {
+      color: #0b6b99;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    /* Hero */
+    .hero { padding: 14px 0 28px; }
+    .hero-panel {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .hero-panel h1 {
+      font-size: clamp(1.9rem, 3.8vw, 2.55rem);
+      margin-bottom: 0.75rem;
+    }
+    .hero-sub {
+      font-size: 1.04rem;
+      max-width: 640px;
+      margin: 0 auto 1.65rem;
+      color: var(--color-ink);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 1.35rem;
+    }
+    .hero-meta {
+      font-size: 0.88rem;
+      color: #4a3f34;
+    }
+
+    /* Highlights Strip */
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin: 26px auto 0;
+      max-width: 900px;
+    }
+    .hl-card {
+      background: rgba(0, 0, 0, 0.52);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      border-radius: 6px;
+      padding: 14px 14px;
+      text-align: center;
+    }
+    .hl-title {
+      font-family: var(--font-header);
+      font-size: 1.2rem;
+      color: var(--color-gold);
+      margin-bottom: 2px;
+      letter-spacing: 1px;
+    }
+    .hl-sub {
+      font-size: 0.82rem;
+      color: var(--color-parchment);
+      opacity: 0.82;
+    }
+
+    /* Sections */
+    section.band { padding: 38px 0; }
+    .band-head {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .band-head h2 {
+      color: var(--color-gold);
+      font-size: clamp(1.85rem, 3.5vw, 2.45rem);
+      margin-bottom: 6px;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.75);
+    }
+    .band-head p {
+      margin: 0 auto;
+      max-width: 640px;
+      color: var(--color-parchment);
+      opacity: 0.88;
+    }
+
+    /* How to Play Split */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .rules-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .rules-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.96rem;
+      line-height: 1.45;
+    }
+    .rules-list img {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .join-demo-box {
+      background: rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(93, 64, 55, 0.35);
+      border-radius: 4px;
+      padding: 12px;
+      text-align: center;
+    }
+    .join-demo-box img {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      display: block;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    }
+    .join-demo-caption {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: #4a3f34;
+      font-weight: 600;
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .feature-card {
+      padding: 1.75rem;
+    }
+    .feature-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+      color: var(--color-blood);
+    }
+    .feature-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--color-ink);
+    }
+    .cheat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+    }
+    .cheat-pill {
+      background: var(--color-wood-dark);
+      color: var(--color-gold);
+      border: 1px solid var(--color-gold);
+      padding: 3px 9px;
+      font-family: var(--font-header);
+      font-size: 0.95rem;
+      letter-spacing: 0.8px;
+    }
+
+    /* Screenshots */
+    .shots-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.75fr 0.75fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .shot-frame {
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      border-radius: 6px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+    }
+    .shot-frame img {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      display: block;
+    }
+    .shot-cap {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--color-parchment);
+      opacity: 0.85;
+      text-align: center;
+    }
+
+    /* Footer matching .lobby-footer in src/index.css */
+    .lobby-footer {
+      text-align: center;
+      padding: 28px 20px 44px;
+      border-top: 1px solid rgba(255, 215, 0, 0.2);
+      color: var(--color-parchment);
+      opacity: 0.8;
+      font-size: 0.85rem;
+      margin-top: 20px;
+    }
+    .lobby-footer a {
+      color: var(--color-gold);
+      text-decoration: underline;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 860px) {
+      .highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .rules-grid, .features-grid, .shots-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 640px) {
+      .parchment-panel { padding: 1.5rem; }
+      .highlights { grid-template-columns: 1fr; }
+      .btn-nautical { font-size: 1.05rem; padding: 0.65rem 1.2rem; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TK2BPCQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <img src="assets/dice-hero-v2.png" alt="Liar's Dice icon" />
+        <span>Liar&#39;s Dice</span>
+      </a>
+      <nav class="nav-links" aria-label="Liar's Dice navigation">
+        <a href="#how-to-play">How to Play</a>
+        <a href="#features">Cheats &amp; Tabletop</a>
+        <a href="#screenshots">At the Table</a>
+        <a href="../liars-dice-a-cross-platform-multiplayer-game/">Tech Dive</a>
+      </nav>
+      <a class="btn-nautical btn-nautical--sm" href="https://haa-gg.github.io/Liars-Dice/" target="_blank" rel="noopener">New Table</a>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="logo-container">
+        <div class="scanlines-1">
+          <img class="logo-clear" src="assets/logo-clear.png" alt="Liar's Dice Logo" />
+        </div>
+        <div class="logo-tagline">A multiplayer pirate-themed bluffing game &bull; by The Prohibition Court</div>
+      </div>
+
+      <div class="parchment-panel hero-panel" style="--bg-stain: url('assets/bg-distress-2.png');">
+        <h1>Gather Your Crew. Roll the Bones.</h1>
+        <p class="hero-sub">
+          Whether you&#39;re settling a dispute at the tavern, killing time with friends, or running a rogue through a rigged bar game at your D&amp;D table, this classic cutthroat game of strategy, probability, and pure deception is just the ticket. Shake your cup, peek at your dice, bid high, and survive to be the last captain standing.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-nautical" href="https://haa-gg.github.io/Liars-Dice/" target="_blank" rel="noopener">Play in Browser</a>
+          <a class="btn-nautical" href="https://apps.apple.com/us/app/liars-dice-by-tpc/id6776034688" target="_blank" rel="noopener">iOS App Store</a>
+          <a class="btn-nautical" href="https://play.google.com/store/apps/details?id=com.haagg.liarsdice&amp;hl=en_US" target="_blank" rel="noopener">Google Play</a>
+        </div>
+        <div class="hero-meta">
+          No sign-ups, no log-ins, and your gameplay never touches a server &bull; <a class="inline-link" href="https://github.com/haa-gg/Liars-Dice" target="_blank" rel="noopener">Open Source on GitHub (Apache 2.0)</a>
+        </div>
+      </div>
+
+      <div class="highlights">
+        <div class="hl-card">
+          <div class="hl-title">Peer-to-Peer</div>
+          <div class="hl-sub">Direct WebRTC tables via Room ID</div>
+        </div>
+        <div class="hl-card">
+          <div class="hl-title">Honor System Cheats</div>
+          <div class="hl-sub">Peek, Loaded Die, Slip &amp; Magic Dice</div>
+        </div>
+        <div class="hl-card">
+          <div class="hl-title">6 Dice Styles + Bots</div>
+          <div class="hl-sub">Pixel Art, Doodle, Laser Ghost &amp; more</div>
+        </div>
+        <div class="hl-card">
+          <div class="hl-title">Tutorials &amp; Logs</div>
+          <div class="hl-sub">Quick Play, Expanded DM &amp; JSON/TXT logs</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-to-play" class="band">
+      <div class="band-head">
+        <h2>How to Play</h2>
+        <p>Start with the built-in Quick Play Tutorial or fire up a New Table and add bots to warm up your poker face.</p>
+      </div>
+      <div class="parchment-panel" style="--bg-stain: url('assets/stain-distress.png');">
+        <div class="rules-grid">
+          <div>
+            <h3 style="font-size:1.65rem;margin-bottom:14px;">Tavern Rules</h3>
+            <ul class="rules-list">
+              <li><img src="assets/dice-hero-v2.png" alt="" /><span>Each player holds <strong>5 dice</strong>, kept secret from others.</span></li>
+              <li><img src="assets/megaphone.png" alt="" /><span>On your turn, bid how many dice of a face value exist across <strong>ALL hands</strong> (e.g. &ldquo;three 4s&rdquo;).</span></li>
+              <li><img src="assets/ace-of-spades.png" alt="" /><span>Each bid must raise the count&mdash;or keep the same count with a higher face.</span></li>
+              <li><img src="assets/cards.png" alt="" /><span><strong>1s are wild</strong>&mdash;they count as any face.</span></li>
+              <li><img src="assets/bell-2.png" alt="" /><span>Call <strong>&ldquo;Liar!&rdquo;</strong> to challenge the last bid.</span></li>
+              <li><img src="assets/scales.png" alt="" /><span>If the actual count &ge; the bid &rarr; challenger loses a die. Otherwise the bidder loses.</span></li>
+              <li><img src="assets/skull.png" alt="" /><span>Lose all your dice and you&#39;re out. <strong>Last crew standing wins!</strong></span></li>
+            </ul>
+          </div>
+          <div class="join-demo-box">
+            <img src="assets/how-to-join.gif" alt="Animation showing how to start a New Table and join with a Room ID" loading="lazy" />
+            <div class="join-demo-caption">Hit New Table, copy your Room ID or invite link, and start rolling.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="band">
+      <div class="band-head">
+        <h2>Built for Real Tables &amp; D&amp;D Nights</h2>
+        <p>Other versions rolling around the internet didn&#39;t work for tabletop RPGs&mdash;so I built one that hooks right into your game.</p>
+      </div>
+      <div class="features-grid">
+        <article class="parchment-panel feature-card" style="--bg-stain: url('assets/bg-distress-2.png');">
+          <h3>Seamless Peer-to-Peer Tables</h3>
+          <p>Click <strong>New Table</strong>, share your Room ID or invite link, and connect directly with friends via WebRTC&mdash;no accounts required. Friends can also <strong>Join as spectator</strong>, or reconnect cleanly if a phone locks mid-round.</p>
+        </article>
+        <article class="parchment-panel feature-card" style="--bg-stain: url('assets/stain-distress.png');">
+          <h3>Honor System Cheats</h3>
+          <p>Turn on <strong>Honor System Cheats</strong> so rogues and scoundrels making Sleight of Hand or Deception checks can pull a real mechanical trick each round instead of just declaring they won:</p>
+          <div class="cheat-pills">
+            <span class="cheat-pill">Peek</span>
+            <span class="cheat-pill">Loaded Die</span>
+            <span class="cheat-pill">Slip</span>
+            <span class="cheat-pill">Magic Dice</span>
+          </div>
+        </article>
+        <article class="parchment-panel feature-card" style="--bg-stain: url('assets/bg-distress-2.png');">
+          <h3>GM Controls, Dice &amp; Logs</h3>
+          <p>Customize <strong>Starting Dice</strong> (3&ndash;7), <strong>Eliminate At</strong> (standard to blitz), toggle <strong>1s Are Wild</strong>, add <strong>Host Handicap</strong> bonus dice for a roguelite dice boss, pick from 6 dice styles, and export <code>.txt</code> or <code>.json</code> game logs to settle disputes.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="screenshots" class="band">
+      <div class="band-head">
+        <h2>At the Table</h2>
+        <p>Keep your phone hidden like a real dice cup at the table, or deal everyone in across desktop browsers, iOS, and Android.</p>
+      </div>
+      <div class="shots-grid">
+        <div class="shot-frame">
+          <img src="assets/desktop-1-1024x509.png" alt="Liar's Dice desktop multiplayer table view" loading="lazy" />
+          <div class="shot-cap">Desktop Multiplayer Table</div>
+        </div>
+        <div class="shot-frame">
+          <img src="assets/gameplay-shot.png" alt="Liar's Dice mobile gameplay view with dice cup and raise bid controls" loading="lazy" />
+          <div class="shot-cap">Mobile Dice Cup &amp; Bidding</div>
+        </div>
+        <div class="shot-frame">
+          <img src="assets/tricks-shot.png" alt="Liar's Dice cheats selection screen during a round" loading="lazy" />
+          <div class="shot-cap">Choose Your Cheat</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" style="padding-top:16px;">
+      <div class="parchment-panel" style="--bg-stain: url('assets/stain-distress.png'); text-align:center; max-width:780px; margin:0 auto;">
+        <h2 style="font-size:2rem;margin-bottom:8px;color:var(--color-blood);">Ready to Call Their Bluff?</h2>
+        <p style="margin:0 auto 1.4rem;max-width:560px;">Fire up a New Table right in your browser, grab it on your phone, or peek under the hood at the WebRTC architecture.</p>
+        <div class="hero-actions" style="margin-bottom:0;">
+          <a class="btn-nautical" href="https://haa-gg.github.io/Liars-Dice/" target="_blank" rel="noopener">Launch Web App</a>
+          <a class="btn-nautical" href="https://apps.apple.com/us/app/liars-dice-by-tpc/id6776034688" target="_blank" rel="noopener">iOS App Store</a>
+          <a class="btn-nautical" href="https://play.google.com/store/apps/details?id=com.haagg.liarsdice&amp;hl=en_US" target="_blank" rel="noopener">Google Play</a>
+          <a class="btn-nautical" href="../liars-dice-a-cross-platform-multiplayer-game/">Tech Deep-Dive</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lobby-footer">
+    <div>&copy; 2026 Liar&#39;s Dice by TPC (The Prohibition Court) &bull; Built by Glendon Gengel &bull; Licensed under Apache 2.0.</div>
+    <div class="footer-links">
+      <a href="https://haa-gg.github.io/Liars-Dice/" target="_blank" rel="noopener">Play Online</a>
+      <a href="https://apps.apple.com/us/app/liars-dice-by-tpc/id6776034688" target="_blank" rel="noopener">App Store</a>
+      <a href="https://play.google.com/store/apps/details?id=com.haagg.liarsdice&amp;hl=en_US" target="_blank" rel="noopener">Google Play</a>
+      <a href="https://github.com/haa-gg/Liars-Dice" target="_blank" rel="noopener">GitHub Repo</a>
+      <a href="https://haa-gg.github.io/Liars-Dice/Privacy/" target="_blank" rel="noopener">Privacy Policy</a>
+      <a href="https://buy.stripe.com/bJe3cu35NaEt8LO5Hq9bO00" target="_blank" rel="noopener">Buy me an ale!</a>
+      <a href="../products/">&larr; Back to designerofstuff.com/products</a>
+    </div>
+  </footer>
+</body>
+</html>
