@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-TK2BPCQ');</script>
+    <!-- End Google Tag Manager -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <title>Project Amati Closed Beta — Come Play, Test &amp; Break Stuff</title>
+    <meta name="description" content="Player guide for the Project Amati closed beta Minecraft server: what you can do in-world, the 53+ mods currently running, why there's a custom Electron launcher, and how to grab a beta invite." />
+    <link rel="canonical" href="https://designerofstuff.com/project-amati/beta/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Project Amati Closed Beta — Come Play, Test &amp; Break Stuff" />
+    <meta property="og:description" content="Yes, it's QA. No, it doesn't feel like work. See what's running on the Project Amati test server, why we built a custom launcher, and request an invite." />
+    <meta property="og:url" content="https://designerofstuff.com/project-amati/beta/" />
+    <meta property="og:image" content="https://designerofstuff.com/project-amati/amati_demo_poster.jpg" />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="1116" />
+    <meta property="og:site_name" content="Project Amati" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" sizes="256x256" href="../favicon.png" />
+    <link rel="apple-touch-icon" sizes="256x256" href="../favicon.png" />
+    <script>if (location.pathname.endsWith('/index.html')) history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash);</script>
+    <style>
+        :root {
+            --bg: #121212;
+            --bg-secondary: #181818;
+            --bg-tertiary: #282828;
+            --surface: rgba(255, 255, 255, 0.05);
+            --surface-2: rgba(0, 0, 0, 0.45);
+            --border: rgba(255, 255, 255, 0.09);
+            --text: #e4e4e7;
+            --heading: #ffffff;
+            --muted: #b3b3b3;
+            --green: #1db954;
+            --green-bright: #1ed760;
+            --green-active: #169c46;
+            --amber: #f59e0b;
+            --red: #ef4444;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            background: linear-gradient(180deg, #2a2a2a 0%, #181818 320px, #121212 100%) no-repeat fixed var(--bg);
+            color: var(--text);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.55;
+        }
+        .amati-bg-watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-47%, -50%);
+            width: clamp(460px, 84vmin, 820px);
+            height: auto;
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 0;
+        }
+        main, footer {
+            position: relative;
+            z-index: 1;
+        }
+        a { color: inherit; text-decoration: none; }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.9em;
+            background: rgba(255, 255, 255, 0.07);
+            padding: 2px 6px;
+            border-radius: 5px;
+            color: var(--green-bright);
+        }
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+        /* Nav */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(18, 18, 18, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            gap: 16px;
+        }
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            white-space: nowrap;
+        }
+        .logo-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 12px var(--green);
+        }
+        .logo .brand-accent { color: var(--green); }
+        .nav-back {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--muted);
+            border-left: 1px solid var(--border);
+            padding-left: 12px;
+            white-space: nowrap;
+            transition: color 0.15s;
+        }
+        .nav-back:hover { color: var(--green-bright); }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 14px;
+            color: var(--muted);
+        }
+        .nav-links a:hover { color: var(--heading); }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 22px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            border: 0;
+            transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .btn-primary {
+            background: var(--green);
+            color: #000000;
+            box-shadow: 0 6px 20px rgba(29, 185, 84, 0.3);
+        }
+        .btn-primary:hover {
+            background: var(--green-bright);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(30, 215, 96, 0.42);
+        }
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--heading);
+            border: 1px solid var(--border);
+        }
+        .btn-secondary:hover { background: #333333; border-color: var(--green); }
+
+        /* Hero */
+        .hero { padding: 68px 0 42px; }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: var(--green-bright);
+            background: rgba(0, 0, 0, 0.65);
+            border: 1px solid rgba(29, 185, 84, 0.45);
+            box-shadow: 0 0 10px rgba(29, 185, 84, 0.18);
+            margin-bottom: 20px;
+        }
+        .hero h1 {
+            margin: 0 0 18px;
+            font-size: clamp(32px, 4.8vw, 52px);
+            line-height: 1.09;
+            letter-spacing: -0.04em;
+            color: var(--heading);
+            max-width: 840px;
+        }
+        .hero p {
+            margin: 0 0 26px;
+            font-size: 17.5px;
+            color: var(--muted);
+            max-width: 740px;
+        }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
+        .metrics-strip {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+        }
+        .metric-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 18px;
+        }
+        .metric-val { font-size: 20px; font-weight: 800; color: #fff; letter-spacing: -0.02em; }
+        .metric-val.green { color: var(--green-bright); }
+        .metric-lbl { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+        /* Sections */
+        section { padding: 48px 0; }
+        .section-head { margin-bottom: 24px; }
+        .section-head h2 {
+            margin: 0 0 8px;
+            font-size: clamp(24px, 3.2vw, 34px);
+            letter-spacing: -0.03em;
+            color: #fff;
+        }
+        .section-head p { margin: 0; color: var(--muted); max-width: 740px; font-size: 15.5px; }
+
+        .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+        }
+        .card.accent-card {
+            border-color: rgba(29, 185, 84, 0.35);
+            background: rgba(29, 185, 84, 0.05);
+        }
+        .card h3 { margin: 0 0 8px; font-size: 17px; color: var(--heading); }
+        .card p { margin: 0; font-size: 14px; color: var(--muted); }
+        .step-num {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            color: var(--green-bright);
+            margin-bottom: 8px;
+        }
+        .comp-list { margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+        .comp-list li { margin-bottom: 7px; }
+        .comp-list li strong { color: var(--text); }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+        .tag {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        .tag.custom {
+            background: rgba(29, 185, 84, 0.12);
+            border-color: rgba(29, 185, 84, 0.38);
+            color: var(--green-bright);
+        }
+
+        /* Launcher callout */
+        .launcher-banner {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 26px 28px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+        .launcher-banner h3 { margin: 0 0 6px; font-size: 20px; color: var(--heading); }
+        .launcher-banner p { margin: 0; color: var(--muted); font-size: 14.5px; max-width: 720px; }
+        .os-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+        .os-pill {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            color: var(--heading);
+        }
+
+        /* Form */
+        .contact-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 28px;
+            background: var(--surface);
+            border: 1px solid rgba(29, 185, 84, 0.35);
+            border-radius: 14px;
+            padding: 28px;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        .field { display: flex; flex-direction: column; gap: 6px; }
+        .field.full { grid-column: 1 / -1; }
+        .field label { font-size: 12px; font-weight: 600; color: var(--text); }
+        .field input, .field select, .field textarea {
+            width: 100%;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 11px 13px;
+            color: var(--heading);
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+        .field input:focus, .field select:focus, .field textarea:focus {
+            border-color: var(--green);
+        }
+        .hp-field { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
+        .form-status {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: 9px;
+            font-size: 13px;
+            display: none;
+        }
+        .form-status.ok {
+            display: block;
+            background: rgba(29, 185, 84, 0.14);
+            border: 1px solid rgba(29, 185, 84, 0.35);
+            color: var(--green-bright);
+        }
+        .form-status.err {
+            display: block;
+            background: rgba(239, 68, 68, 0.14);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            color: #fecaca;
+        }
+
+        footer {
+            padding: 36px 0 54px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        footer a:hover { color: var(--heading); }
+
+        @media (max-width: 860px) {
+            .metrics-strip, .grid-2, .grid-3, .grid-4, .contact-wrap, .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-links { display: none; }
+        }
+        @media (max-width: 640px) {
+            .container { padding: 0 14px; }
+            .nav-inner { gap: 8px; }
+            .brand-group { gap: 8px; }
+            .logo { font-size: 16px; gap: 6px; }
+            .nav-back { font-size: 11.5px; padding-left: 8px; }
+            .nav .btn-primary { padding: 8px 12px; font-size: 12px; white-space: nowrap; }
+        }
+    </style>
+</head>
+<body>
+    <img class="amati-bg-watermark" src="../crescent-lantern-iso.svg" alt="" aria-hidden="true" width="512" height="512" />
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TK2BPCQ"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <nav class="nav">
+        <div class="container nav-inner">
+            <div class="brand-group">
+                <a class="logo" href="../"><span class="logo-dot"></span><span>Project <span class="brand-accent">Amati</span></span></a>
+                <a class="nav-back" href="../../products/">&larr; Products</a>
+            </div>
+            <div class="nav-links">
+                <a href="#play">What You Can Do</a>
+                <a href="#mods">Current Mods</a>
+                <a href="#launcher">Why a Custom Client</a>
+                <a href="#vibe">Ground Rules</a>
+                <a href="../">Amati Overview</a>
+            </div>
+            <a class="btn btn-primary" href="#join">Join the Beta</a>
+        </div>
+    </nav>
+
+    <main id="top" class="container">
+        <section class="hero">
+            <div class="eyebrow">CLOSED BETA &bull; SLEEPY HOLLOW TEST REALM</div>
+            <h1>Come break stuff on my Minecraft server (and have a blast doing it).</h1>
+            <p>
+                Real talk: the whole point of opening up my personal server is genuine QA and stress-testing &mdash; seeing what holds up, what glitches out, and how Project Amati handles actual players pushing it past the rails. That said, nobody wants QA to feel like a second job. We&rsquo;re here to fight dragons, raid sky temples, spawn completely absurd <code>!ai</code> gear in chat, and have as much fun as possible while trying to break things.
+            </p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#join">Request a Beta Invite</a>
+                <a class="btn btn-secondary" href="#mods">Browse the Modlist</a>
+                <a class="btn btn-secondary" href="../">Back to Project Amati</a>
+            </div>
+            <div class="metrics-strip">
+                <div class="metric-box">
+                    <div class="metric-val green">Forge 1.20.1</div>
+                    <div class="metric-lbl">Base modded world (pack v0.0.98)</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-val">53+ Mods</div>
+                    <div class="metric-lbl">Dimensions, dragons, dungeons &amp; custom Amati jars</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-val green">1-Click Client</div>
+                    <div class="metric-lbl">Windows, macOS, Linux &amp; Steam Deck launcher</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-val green">Free &amp; Weird</div>
+                    <div class="metric-lbl">No microtransactions &mdash; just games &amp; chaos</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="play">
+            <div class="section-head">
+                <h2>What you can actually do on the server</h2>
+                <p>It&rsquo;s not an empty flatworld test box. It&rsquo;s a full multiplayer survival-adventure playground packed with custom AI tools, ridiculous bosses, and quality-of-life mods so you spend time playing instead of staring at chest sorting.</p>
+            </div>
+            <div class="grid-2">
+                <div class="card accent-card">
+                    <div class="step-num">01 &bull; LIVE SYNTHESIS</div>
+                    <h3>Spawn weird custom stuff with <code>!ai</code></h3>
+                    <p>Got an idea for an overpowered weapon, a ridiculous mount, or a cursed squad of goblins? Throw a prompt at Amati, let it roll through validation, and drop it straight into the live world without restarting the server. Break it, clip it, tell me if the hitbox is cursed.</p>
+                </div>
+                <div class="card">
+                    <div class="step-num">02 &bull; DIMENSIONS &amp; BOSSES</div>
+                    <h3>Pick fights with dragons &amp; realm bosses</h3>
+                    <p>Build up a loadout in the Overworld, then step into <strong>The Aether</strong> sky islands, explore <strong>The Twilight Forest</strong>, or survive <strong>Incendium</strong>&rsquo;s revamped Nether. Between <strong>Ice and Fire</strong> dragons, <strong>Mowzie&rsquo;s Mobs</strong>, and <strong>Born in Chaos</strong>, the world actually hits back.</p>
+                </div>
+                <div class="card">
+                    <div class="step-num">03 &bull; OVERHAULED DUNGEONS</div>
+                    <h3>Raid giant structures without loot drama</h3>
+                    <p>Between <strong>When Dungeons Arise</strong>, <strong>Dungeons &amp; Taverns</strong>, and <strong>YUNG&rsquo;s Better</strong> series, exploration actually pays off. And because <strong>Lootr</strong> gives every player their own instanced chest contents, nobody gets screwed over because a friend got there 20 seconds earlier.</p>
+                </div>
+                <div class="card">
+                    <div class="step-num">04 &bull; ZERO GRIEF INVENTORY PAIN</div>
+                    <h3>Travel fast &amp; recover your gear</h3>
+                    <p>When a dragon turns you into toast, <strong>Corpse</strong> drops a neat body with all your stuff intact instead of scattering loot into lava. <strong>Waystones</strong> link everyone&rsquo;s bases together, and <strong>Traveler&rsquo;s Backpacks</strong> + <strong>Artifacts</strong> keep builds spicy.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="mods">
+            <div class="section-head">
+                <h2>What&rsquo;s currently installed on the server</h2>
+                <p>Here&rsquo;s what&rsquo;s inside the Forge 1.20.1 modpack (<code>v0.0.98</code>) and the client suite that the launcher pulls down automatically, alongside my custom Amati jars and Paper 1.21 live-ops test stack.</p>
+            </div>
+
+            <div class="grid-2" style="margin-bottom: 18px;">
+                <div class="card accent-card">
+                    <div class="step-num">CUSTOM BUILT FOR THIS SERVER</div>
+                    <h3>My Custom Project Amati Mods</h3>
+                    <p>Stuff I wrote myself specifically for this realm so live content drops feel smooth and monsters stay fun instead of obnoxious:</p>
+                    <ul class="comp-list">
+                        <li><strong>Amati Live Asset Sync</strong> (<code>amati-live-sync</code>) &mdash; zero-loading-screen live 3D model and texture baker so custom assets drop straight in without freezing your screen.</li>
+                        <li><strong>Project Amati Tweaks</strong> (<code>donutplainstweaks</code>) &mdash; MMO/server utility tweaks including Bed Logging and NBT scrubbing.</li>
+                        <li><strong>Krampus Tamer</strong> (<code>krampustamer</code>) &mdash; wrote this because <em>Born in Chaos</em>&rsquo;s Krampus needed to chill out a bit.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="step-num">WORLDS, BIOMES &amp; STRUCTURES</div>
+                    <h3>Dimensions &amp; Mega-Dungeons</h3>
+                    <p>Massive world-gen and dungeon overhauls baked straight into the seed (pre-generated smoothly with <strong>Chunky</strong>):</p>
+                    <div class="tag-list">
+                        <span class="tag">The Twilight Forest</span>
+                        <span class="tag">The Aether</span>
+                        <span class="tag">Incendium (Nether)</span>
+                        <span class="tag">When Dungeons Arise</span>
+                        <span class="tag">Dungeons and Taverns</span>
+                        <span class="tag">YUNG&rsquo;s Better Dungeons</span>
+                        <span class="tag">YUNG&rsquo;s Better Mineshafts</span>
+                        <span class="tag">YUNG&rsquo;s Better Desert Temples</span>
+                        <span class="tag">YUNG&rsquo;s Better Jungle Temples</span>
+                        <span class="tag">YUNG&rsquo;s Better Ocean Monuments</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="step-num">MONSTERS, BOSSES &amp; GEAR</div>
+                    <h3>Creatures, Combat &amp; Loot</h3>
+                    <p>Hundreds of new creatures, boss fights, trinkets, backpacks, and black-powder firepower:</p>
+                    <div class="tag-list">
+                        <span class="tag">Ice and Fire: Dragons</span>
+                        <span class="tag">Alex&rsquo;s Mobs</span>
+                        <span class="tag">Mowzie&rsquo;s Mobs</span>
+                        <span class="tag">Born in Chaos</span>
+                        <span class="tag">Mutant Monsters</span>
+                        <span class="tag">Whisperwoods</span>
+                        <span class="tag">Musket Mod</span>
+                        <span class="tag">Artifacts</span>
+                        <span class="tag">Elytra Slot</span>
+                        <span class="tag">Curios &amp; Accessories</span>
+                        <span class="tag">Traveler&rsquo;s Backpack</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="step-num">SANITY, MAPS &amp; EYE CANDY</div>
+                    <h3>Quality of Life &amp; Client Performance</h3>
+                    <p>Everything needed so multiplayer stays fast, readable, and great-looking out of the box:</p>
+                    <div class="tag-list">
+                        <span class="tag">Lootr (Instanced Chests)</span>
+                        <span class="tag">Waystones</span>
+                        <span class="tag">Corpse (Death Recovery)</span>
+                        <span class="tag">JEI (Just Enough Items)</span>
+                        <span class="tag">Xaero&rsquo;s World Map &amp; Minimap</span>
+                        <span class="tag">Emojiful</span>
+                        <span class="tag">SkinRestorer</span>
+                        <span class="tag custom">Embeddium + Oculus Shaders</span>
+                        <span class="tag custom">Complementary Reimagined</span>
+                        <span class="tag">Farsight LOD (Optional)</span>
+                        <span class="tag">ModernFix &amp; FerriteCore</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="launcher">
+            <div class="section-head">
+                <h2>Wait &mdash; why does it have its own custom client?</h2>
+                <p>You might look at Project Amati&rsquo;s Paper 1.21 pitch (&ldquo;zero client mods required&rdquo;) and wonder why my personal beta server ships a dedicated Electron launcher. Short version: a heavily modded Forge playground needs it, and I got tired of 45-minute tech support calls before anyone could actually play.</p>
+            </div>
+
+            <div class="launcher-banner">
+                <div>
+                    <h3>Project Amati Launcher &mdash; built so you click PLAY, not debug `.jar` folders</h3>
+                    <p>Sign in with your Microsoft account once, enter your beta key, and hit <strong>PLAY NOW</strong>. The launcher handles Forge installation, mod syncing, dynamic server routing, shaders, and crash reporting automatically.</p>
+                </div>
+                <div class="os-pills">
+                    <span class="os-pill">Windows</span>
+                    <span class="os-pill">macOS</span>
+                    <span class="os-pill">Linux AppImage</span>
+                    <span class="os-pill" style="border-color: rgba(29,185,84,0.4); color: var(--green-bright);">Steam Deck Ready</span>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="step-num">REASON 01 &bull; NO VERSION MISMATCHES</div>
+                    <h3>Automatic 53-Mod Sync &amp; Cleanups</h3>
+                    <p>Normally, playing on a custom modded server means emailing a ZIP, begging people to install the right Forge build, and debugging why <code>mod-v2.jar</code> is conflicting with old files in <code>%appdata%</code>. Whenever I bump the modpack version on my backend, the launcher automatically downloads the fresh <code>modpack.zip</code> and <code>client_mods.zip</code>, strips stale mods, and keeps everyone identical.</p>
+                </div>
+                <div class="card">
+                    <div class="step-num">REASON 02 &bull; AUTO TUNNEL &amp; SERVERS.DAT</div>
+                    <h3>No Hunting for Changing IPs</h3>
+                    <p>Because the test realm runs across dynamic tunnels (like <code>e4mc</code> / Playit) between my workstation and WSL box, addresses can rotate after restarts. The launcher probes the backend for live routes and writes <code>servers.dat</code> for you before Minecraft even opens&mdash;zero copy-pasting weird URLs.</p>
+                </div>
+                <div class="card">
+                    <div class="step-num">REASON 03 &bull; SHADERS &amp; STEAM DECK SMART</div>
+                    <h3>Pre-Tuned Visuals + Steam Deck Mode</h3>
+                    <p>Ships with <strong>Embeddium + Oculus + Complementary Reimagined</strong> shaders pre-configured, plus an optional <strong>Farsight</strong> slider (14&ndash;64 chunks) if your GPU wants a workout. On <strong>Steam Deck</strong>, it automatically detects SteamOS, defaults shaders off for a locked 60+ FPS, and even gives you an <strong>Add to Steam</strong> button.</p>
+                </div>
+                <div class="card">
+                    <div class="step-num">REASON 04 &bull; LIVE SYNC &amp; CRASH TELEMETRY</div>
+                    <h3>Real Logs When You Break Something</h3>
+                    <p>The custom client injects <strong>Amati Live Asset Sync</strong> (and the launcher&rsquo;s live system console) alongside crash/network telemetry. When you find a glorious edge case that crashes your client or mangles a model, I actually get the log automatically instead of hearing <em>&ldquo;uhh it closed.&rdquo;</em></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="vibe">
+            <div class="section-head">
+                <h2>The vibe &amp; ground rules (pretty chill)</h2>
+                <p>Nothing weird or corporate here&mdash;just a few common-sense agreements so everyone has a good time and the test data stays useful.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="step-num">01 &bull; PLAY HARD, DON&rsquo;T GRIEF</div>
+                    <h3>Try to break the tech, not people&rsquo;s houses</h3>
+                    <p>Spawning chaotic combos to test performance? Awesome. Stealing gear or blowing up someone else&rsquo;s base while they&rsquo;re offline? Not cool. Respect other testers&rsquo; builds.</p>
+                </div>
+                <div class="card">
+                    <div class="step-num">02 &bull; KEEP IT IN DISCORD</div>
+                    <h3>Share clips in Sleepy Hollow MN</h3>
+                    <p>There&rsquo;s a quick Discord OAuth NDA (18+ plus signature) that unlocks your Beta Key and tester channels. Feel free to stream and spam screenshots inside the private server&mdash;just hold off on Twitch, YouTube, or sharing the launcher outside Discord.</p>
+                </div>
+                <div class="card">
+                    <div class="step-num">03 &bull; HONEST FEEDBACK</div>
+                    <h3>Tell me when stuff feels janky</h3>
+                    <p>The whole point of doing QA with actual gamers instead of sterile bots is honest feedback. If a boss is broken, a shader tanks FPS, or an <code>!ai</code> drop feels weird, let me know in Discord.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="join" style="padding-top:18px;">
+            <div class="contact-wrap">
+                <div>
+                    <div class="eyebrow" style="margin-bottom:12px;">CLOSED BETA INVITE &bull; FREE</div>
+                    <h2 style="margin:0 0 12px;font-size:28px;color:#fff;letter-spacing:-0.03em;">Want in on the next test session?</h2>
+                    <p style="color:var(--muted);margin:0 0 18px;font-size:15px;">
+                        Drop your Minecraft Java username and Discord handle below. I&rsquo;ll send over the link to the quick Discord NDA portal (which spits out your Beta Key) plus the custom launcher download for your OS.
+                    </p>
+                    <ul class="comp-list">
+                        <li>Requires an official <strong>Minecraft Java (Microsoft)</strong> account</li>
+                        <li>Custom launcher works on <strong>Windows, macOS &amp; Linux / Steam Deck</strong></li>
+                        <li>Real QA testing, zero weird monetization, maximum shenanigans</li>
+                    </ul>
+                    <p style="margin-top:20px;font-size:13px;color:var(--muted);">
+                        Already know me or want to hit me up directly? <a href="mailto:glendon.gengel@gmail.com?subject=Project%20Amati%20Personal%20Server%20Beta%20Request" style="color:var(--green-bright);text-decoration:underline;">glendon.gengel@gmail.com</a>
+                    </p>
+                </div>
+
+                <form id="beta-test-form" action="https://api.web3forms.com/submit" method="post">
+                    <input type="hidden" name="access_key" value="39b55c38-5ce1-4955-971a-799978fd5cbc" />
+                    <input type="hidden" name="from_name" value="Project Amati Beta Tester Page" />
+                    <input type="hidden" name="subject" value="[Project Amati] Personal Server Beta Request" />
+                    <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
+
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="b-name">Your Name or Handle *</label>
+                            <input id="b-name" name="name" type="text" required placeholder="Your name" maxlength="100" />
+                        </div>
+                        <div class="field">
+                            <label for="b-email">Email Address *</label>
+                            <input id="b-email" name="email" type="email" required placeholder="you@example.com" maxlength="140" />
+                        </div>
+                        <div class="field">
+                            <label for="b-mc">Minecraft Username (Java) *</label>
+                            <input id="b-mc" name="minecraft_username" type="text" required placeholder="In-game username" maxlength="40" />
+                        </div>
+                        <div class="field">
+                            <label for="b-discord">Discord Username *</label>
+                            <input id="b-discord" name="discord" type="text" required placeholder="@handle" maxlength="80" />
+                        </div>
+                        <div class="field full">
+                            <label for="b-os">Computer OS (for the Custom Launcher)</label>
+                            <select id="b-os" name="launcher_os">
+                                <option value="windows">Windows</option>
+                                <option value="macos">macOS (Apple Silicon / Intel)</option>
+                                <option value="linux">Linux / Steam Deck</option>
+                            </select>
+                        </div>
+                        <div class="field full">
+                            <label for="b-notes">What do you want to try (or break) first?</label>
+                            <textarea id="b-notes" name="notes" rows="3" maxlength="600" placeholder="e.g. Slaying Ice &amp; Fire dragons, spawning weird !ai mounts, testing Steam Deck FPS..."></textarea>
+                        </div>
+                    </div>
+                    <input class="hp-field" type="text" name="website_url" tabindex="-1" autocomplete="off" />
+                    <button id="beta-submit" class="btn btn-primary" type="submit" style="margin-top:16px;width:100%;">Request Beta Server Invite</button>
+                    <div id="beta-status" class="form-status"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="container">
+        <span>Project Amati &bull; Closed Beta Test Realm &amp; Custom Client</span>
+        <span>Built by Glendon Gengel &bull; <a href="../" style="text-decoration:underline;">Project Amati Overview</a> &bull; <a href="../../products/" style="text-decoration:underline;">&larr; Back to designerofstuff.com/products</a></span>
+    </footer>
+
+    <script>
+        (function () {
+            const formEl = document.getElementById('beta-test-form');
+            const btn = document.getElementById('beta-submit');
+            const status = document.getElementById('beta-status');
+            if (!formEl || !btn || !status) return;
+
+            formEl.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const form = e.currentTarget;
+                const successMsg = 'Request sent! Glen will hit you up on Discord or email with your NDA & launcher link.';
+                status.className = 'form-status';
+                status.style.display = 'none';
+
+                if (form.website_url && form.website_url.value.trim()) {
+                    status.textContent = successMsg;
+                    status.className = 'form-status ok';
+                    status.style.display = 'block';
+                    form.reset();
+                    return;
+                }
+
+                btn.disabled = true;
+                btn.textContent = 'Sending...';
+                try {
+                    const res = await fetch(form.action, {
+                        method: 'POST',
+                        body: new FormData(form),
+                        headers: { 'Accept': 'application/json' },
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok || !data.success) {
+                        throw new Error(data.message || ('Request failed (' + res.status + ')'));
+                    }
+                    status.textContent = successMsg;
+                    status.className = 'form-status ok';
+                    status.style.display = 'block';
+                    form.reset();
+                } catch (err) {
+                    status.innerHTML = 'Could not submit right now (' + String(err.message || err).replace(/</g, '&lt;') + '). Email <a href="mailto:glendon.gengel@gmail.com?subject=Project%20Amati%20Personal%20Server%20Beta%20Request" style="text-decoration:underline;color:#fff;">glendon.gengel@gmail.com</a> directly.';
+                    status.className = 'form-status err';
+                    status.style.display = 'block';
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = 'Request Beta Server Invite';
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
