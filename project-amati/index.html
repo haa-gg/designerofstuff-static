@@ -116,12 +116,13 @@
             gap: 8px;
         }
         .brand-accent { color: var(--green); }
-        .logo-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: var(--green);
-            box-shadow: 0 0 12px var(--green);
+        .logo-icon {
+            width: 24px;
+            height: 24px;
+            display: block;
+            flex-shrink: 0;
+            object-fit: contain;
+            filter: drop-shadow(0 0 8px rgba(29, 185, 84, 0.25));
         }
         .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--muted); }
         .nav-links a:hover { color: var(--heading); }
@@ -306,9 +307,17 @@
         .video-wrap.is-playing::after { opacity: 0; }
         .video-embed {
             width: 100%;
+            height: auto;
             aspect-ratio: 1920 / 1116;
             display: block;
             background: #0a0a0a;
+        }
+        .video-wrap.gameplay-mode {
+            max-width: 560px;
+            margin: 0 auto;
+        }
+        .video-wrap.gameplay-mode .video-embed {
+            aspect-ratio: 960 / 1080;
         }
         .video-play-btn {
             position: absolute;
@@ -491,7 +500,7 @@
     <nav class="nav">
         <div class="container nav-inner">
             <div class="brand-group">
-                <a class="logo" href="#top"><span class="logo-dot"></span><span>Project <span class="brand-accent">Amati</span></span></a>
+                <a class="logo" href="#top"><img class="logo-icon" src="crescent-lantern-iso.svg" alt="" width="24" height="24" /><span>Project <span class="brand-accent">Amati</span></span></a>
                 <a class="nav-back" href="../products/">&larr; Products</a>
             </div>
             <div class="nav-links">
@@ -545,7 +554,11 @@
 
             <div class="demo-shell">
                 <div class="demo-topbar">
-                    <span>LIVE-OPS SPLIT-SCREEN WORKFLOW</span>
+                    <span id="demo-topbar-label">LIVE-OPS SPLIT-SCREEN WORKFLOW</span>
+                    <div class="demo-pills" id="demo-video-tabs" style="display:none;">
+                        <button class="step-tab active" type="button" data-video-mode="split">Split-Screen (Admin + Game)</button>
+                        <button class="step-tab" type="button" data-video-mode="gameplay">Gameplay Only</button>
+                    </div>
                     <div class="demo-pills" id="demo-tabs">
                         <button class="step-tab active" data-step="0">1. Owner Prompt</button>
                         <button class="step-tab" data-step="1">2. Preview &amp; Safety</button>
@@ -701,7 +714,7 @@
                         <li>Direct founder onboarding &amp; custom asset tuning</li>
                     </ul>
                     <p style="margin-top:20px;font-size:13px;color:var(--muted);">
-                        Prefer direct email? <a href="mailto:glendon.gengel@gmail.com?subject=Project%20Amati%20Pilot%20Request" style="color:var(--green-bright);text-decoration:underline;">glendon.gengel@gmail.com</a>
+                        Prefer direct DM? Hit me on Discord at <a href="discord://-/channels/@me" data-discord-dm="pr3sid3ntgattlinggun" style="color:var(--green-bright);text-decoration:underline;">@pr3sid3ntgattlinggun</a> <span style="opacity:.75;">(opens app DMs &amp; copies handle &middot; <a href="https://discord.com/channels/@me" target="_blank" rel="noopener" data-discord-dm="pr3sid3ntgattlinggun" style="color:inherit;text-decoration:underline;">web</a>)</span><span class="discord-copy-toast" style="margin-left:6px;color:var(--green-bright);font-weight:600;display:none;">Copied!</span>
                     </p>
                 </div>
 
@@ -764,18 +777,18 @@
                     <div class="eyebrow" style="margin-bottom:12px;">OPEN BETA &bull; PLAY ON MY PERSONAL SERVER</div>
                     <h2 style="margin:0 0 12px;font-size:28px;color:#fff;letter-spacing:-0.03em;">Just want to play? Hop on my beta server</h2>
                     <p style="color:var(--muted);margin:0 0 18px;font-size:15px;">
-                        Don&rsquo;t run your own Paper network? Come mess around and try to break things on mine. I run an open-beta Project Amati test realm with our custom Windows/Mac/Linux launcher where players can hop in, fire off <code>!ai</code> prompts in chat, fight dragons, and test new drops live.
+                        Don&rsquo;t run your own Paper network? Come mess around and try to break things on mine. I run an open-beta Paper 1.21.11 Project Amati test realm where you can join straight from a vanilla Java client (1.20.1&ndash;1.21.11) or use our optional Windows/Mac/Linux shader launcher, fire off <code>!ai</code> prompts in chat, fight dragons, and test new drops live.
                     </p>
                     <ul class="comp-list">
-                        <li>Custom Project Amati launcher (Mac, Windows &amp; Linux / Steam Deck) &mdash; zero manual setup</li>
-                        <li>Try live <code>!ai</code> spawning, 53+ mods &amp; dragons on the live test realm</li>
+                        <li>Join on vanilla Java (1.20.1&ndash;1.21.11) or use the optional shader launcher (Mac, Windows &amp; Linux / Steam Deck)</li>
+                        <li>Try live <code>!ai</code> synthesis, transpiled Ice &amp; Fire dragons, 22 WASM mobs &amp; custom vehicles</li>
                         <li>No NDA &mdash; stream &amp; share freely (optional Sleepy Hollow Discord available too)</li>
                     </ul>
                     <p style="margin-top:16px;">
-                        <a class="btn btn-secondary" href="beta/" style="padding:9px 16px;font-size:13px;">See What&rsquo;s on the Beta Server &amp; Full Modlist &rarr;</a>
+                        <a class="btn btn-secondary" href="beta/" style="padding:9px 16px;font-size:13px;">See What&rsquo;s Running on the Beta Server &rarr;</a>
                     </p>
                     <p style="margin-top:16px;font-size:13px;color:var(--muted);">
-                        Questions before hopping in? <a href="mailto:glendon.gengel@gmail.com?subject=Project%20Amati%20Personal%20Server%20Beta%20Request" style="color:var(--green-bright);text-decoration:underline;">glendon.gengel@gmail.com</a>
+                        Questions before hopping in? DM me on Discord: <a href="discord://-/channels/@me" data-discord-dm="pr3sid3ntgattlinggun" style="color:var(--green-bright);text-decoration:underline;">@pr3sid3ntgattlinggun</a> <span style="opacity:.75;">(opens app DMs &amp; copies handle &middot; <a href="https://discord.com/channels/@me" target="_blank" rel="noopener" data-discord-dm="pr3sid3ntgattlinggun" style="color:inherit;text-decoration:underline;">web</a>)</span><span class="discord-copy-toast" style="margin-left:6px;color:var(--green-bright);font-weight:600;display:none;">Copied!</span>
                     </p>
                 </div>
 
@@ -803,7 +816,7 @@
                             <input id="b-discord" name="discord" type="text" placeholder="@handle (optional)" maxlength="80" />
                         </div>
                         <div class="field full">
-                            <label for="b-os">Computer OS (for the Custom Launcher)</label>
+                            <label for="b-os">Computer OS (for the Optional Custom Launcher)</label>
                             <select id="b-os" name="launcher_os">
                                 <option value="windows">Windows</option>
                                 <option value="macos">macOS (Apple Silicon / Intel)</option>
@@ -832,6 +845,8 @@
         // Uses bundled relative assets so this page works identically on designerofstuff.com/project-amati/ and its own domain
         const DEMO_VIDEO_URL = window.AMATI_DEMO_VIDEO_URL || 'amati_demo.mp4';
         const DEMO_POSTER_URL = window.AMATI_DEMO_POSTER_URL || 'amati_demo_poster.jpg';
+        const DEMO_GAMEPLAY_VIDEO_URL = window.AMATI_DEMO_GAMEPLAY_VIDEO_URL || 'amati_demo_gameplay.mp4';
+        const DEMO_GAMEPLAY_POSTER_URL = window.AMATI_DEMO_GAMEPLAY_POSTER_URL || 'amati_demo_gameplay_poster.jpg';
         const CUSTOM_CONTACT_ENDPOINT = window.AMATI_CONTACT_ENDPOINT || '';
 
         if (DEMO_VIDEO_URL) {
@@ -840,11 +855,66 @@
             const playBtn = document.getElementById('demo-play-btn');
             const interactiveEl = document.getElementById('demo-interactive');
             const tabsEl = document.getElementById('demo-tabs');
-            vid.poster = DEMO_POSTER_URL;
-            vid.src = DEMO_VIDEO_URL;
+            const videoTabsEl = document.getElementById('demo-video-tabs');
+            const topbarLabel = document.getElementById('demo-topbar-label');
+
+            const VIDEO_MODES = {
+                split: {
+                    label: 'LIVE-OPS SPLIT-SCREEN WORKFLOW',
+                    src: DEMO_VIDEO_URL,
+                    poster: DEMO_POSTER_URL,
+                    width: 1920,
+                    height: 1116,
+                    gameplay: false,
+                },
+                gameplay: {
+                    label: 'IN-GAME GAMEPLAY DEMO (NO ADMIN PANEL)',
+                    src: DEMO_GAMEPLAY_VIDEO_URL,
+                    poster: DEMO_GAMEPLAY_POSTER_URL,
+                    width: 960,
+                    height: 1080,
+                    gameplay: true,
+                },
+            };
+
+            function setVideoMode(mode) {
+                const cfg = VIDEO_MODES[mode] || VIDEO_MODES.split;
+                const wasPlaying = !vid.paused && !vid.ended;
+                const resumeTime = vid.currentTime || 0;
+                wrap.classList.remove('is-playing');
+                wrap.classList.toggle('gameplay-mode', cfg.gameplay);
+                vid.width = cfg.width;
+                vid.height = cfg.height;
+                vid.poster = cfg.poster;
+                vid.src = cfg.src;
+                if (topbarLabel) topbarLabel.textContent = cfg.label;
+                if (videoTabsEl) {
+                    videoTabsEl.querySelectorAll('.step-tab').forEach((b) => {
+                        b.classList.toggle('active', b.dataset.videoMode === mode);
+                    });
+                }
+                if (wasPlaying) {
+                    vid.addEventListener('loadedmetadata', () => {
+                        if (resumeTime > 0 && resumeTime < vid.duration) {
+                            vid.currentTime = resumeTime;
+                        }
+                        vid.play().catch(() => {});
+                    }, { once: true });
+                }
+            }
+
+            setVideoMode('split');
             wrap.style.display = 'block';
             interactiveEl.style.display = 'none';
             tabsEl.style.display = 'none';
+            if (videoTabsEl && DEMO_GAMEPLAY_VIDEO_URL) {
+                videoTabsEl.style.display = 'flex';
+                videoTabsEl.querySelectorAll('.step-tab').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        setVideoMode(btn.dataset.videoMode);
+                    });
+                });
+            }
             playBtn.addEventListener('click', () => {
                 vid.play().catch(() => {});
             });
@@ -855,6 +925,7 @@
             vid.addEventListener('ended', () => wrap.classList.remove('is-playing'));
             vid.addEventListener('error', () => {
                 wrap.style.display = 'none';
+                if (videoTabsEl) videoTabsEl.style.display = 'none';
                 interactiveEl.style.display = '';
                 tabsEl.style.display = '';
             }, { once: true });
@@ -960,7 +1031,7 @@
                     status.style.display = 'block';
                     form.reset();
                 } catch (err) {
-                    status.innerHTML = 'Could not submit right now (' + String(err.message || err).replace(/</g, '&lt;') + '). Email <a href="mailto:glendon.gengel@gmail.com?subject=' + encodeURIComponent(mailSubject) + '" style="text-decoration:underline;color:#fff;">glendon.gengel@gmail.com</a> directly.';
+                    status.innerHTML = 'Could not submit right now (' + String(err.message || err).replace(/</g, '&lt;') + '). DM <a href="discord://-/channels/@me" data-discord-dm="pr3sid3ntgattlinggun" style="text-decoration:underline;color:#fff;">@pr3sid3ntgattlinggun</a> in Discord (or open <a href="https://discord.com/channels/@me" target="_blank" rel="noopener" data-discord-dm="pr3sid3ntgattlinggun" style="text-decoration:underline;color:#fff;">web DMs</a>).';
                     status.className = 'form-status err';
                     status.style.display = 'block';
                 } finally {
@@ -986,6 +1057,23 @@
             'Project Amati Personal Server Beta Request',
             'Beta request received! Glen will follow up with the launcher download and server details.'
         );
+
+        document.addEventListener('click', (e) => {
+            const link = e.target.closest('[data-discord-dm]');
+            if (!link) return;
+            const handle = link.getAttribute('data-discord-dm');
+            if (handle && navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(handle).catch(() => {});
+            }
+            const toast = link.parentElement && link.parentElement.closest('p')
+                ? link.parentElement.closest('p').querySelector('.discord-copy-toast')
+                : null;
+            if (toast) {
+                toast.style.display = 'inline';
+                clearTimeout(toast._t);
+                toast._t = setTimeout(() => { toast.style.display = 'none'; }, 2800);
+            }
+        });
     </script>
 </body>
 </html>
