@@ -694,6 +694,52 @@
 				font-size: 3rem;
 			}
 		}
+
+		.home-software-hero {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) 390px;
+			gap: 2rem;
+			align-items: center;
+			margin-bottom: 2rem;
+		}
+
+		.home-software-feature {
+			display: block;
+			border-radius: 6px;
+			overflow: hidden;
+			border: 1px solid #e5e7eb;
+			box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+			background: #e2e4e8;
+			aspect-ratio: 16 / 9;
+			line-height: 0;
+			text-decoration: none;
+			transition: transform 0.18s ease, box-shadow 0.18s ease;
+		}
+
+		.home-software-feature:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 12px 28px rgba(0, 0, 0, 0.13);
+			text-decoration: none;
+		}
+
+		.home-software-feature video {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+
+		@media screen and (max-width: 639px) {
+			.home-software-hero {
+				grid-template-columns: 1fr;
+				gap: 1.25rem;
+			}
+
+			.home-software-feature {
+				max-width: 320px;
+				aspect-ratio: 1 / 1;
+			}
+		}
 	</style>
 </head>
 
@@ -789,10 +835,56 @@
 
 						<div class="post-5 page type-page status-publish hentry" id="post-5">
 							<div class="entry-content">
-								<h1>Check out my software!</h1>
-								<p>My personal focus is expanding what is possible in existing software and games.</p>
-								<p style="margin-bottom: 2rem;"><a class="home-products-cta" href="products/">Check it
-										out &rarr;</a></p>
+								<div class="home-software-hero">
+									<div class="home-software-copy">
+										<h1>Check out my software!</h1>
+										<p>My personal focus is expanding what is possible in existing software and games.</p>
+										<p style="margin-bottom: 0;"><a class="home-products-cta" href="products/">Check it
+												out &rarr;</a></p>
+									</div>
+									<a class="home-software-feature" href="products/"
+										aria-label="Animated isometric Project Amati logo built by Minecraft characters — explore software products">
+										<video id="home-software-video" autoplay loop muted playsinline preload="metadata"
+											poster="project-amati/crescent_lantern_builders_16x9_poster.jpg" width="1280"
+											height="720">
+											<source src="project-amati/crescent_lantern_builders_16x9.mp4"
+												type="video/mp4" />
+										</video>
+									</a>
+								</div>
+								<script>
+									(function () {
+										var vid = document.getElementById('home-software-video');
+										if (!vid || !window.matchMedia) return;
+										var mq = window.matchMedia('(max-width: 639px)');
+										var currentMode = 'desktop';
+										function syncVideoFormat(isMobile) {
+											var targetMode = isMobile ? 'mobile' : 'desktop';
+											if (targetMode === currentMode) return;
+											currentMode = targetMode;
+											var srcEl = vid.querySelector('source');
+											if (isMobile) {
+												vid.poster = 'project-amati/crescent_lantern_builders_poster.jpg';
+												vid.width = 720;
+												vid.height = 720;
+												if (srcEl) srcEl.src = 'project-amati/crescent_lantern_builders_loop.mp4';
+											} else {
+												vid.poster = 'project-amati/crescent_lantern_builders_16x9_poster.jpg';
+												vid.width = 1280;
+												vid.height = 720;
+												if (srcEl) srcEl.src = 'project-amati/crescent_lantern_builders_16x9.mp4';
+											}
+											vid.load();
+											vid.play().catch(function () {});
+										}
+										syncVideoFormat(mq.matches);
+										if (mq.addEventListener) {
+											mq.addEventListener('change', function (e) { syncVideoFormat(e.matches); });
+										} else if (mq.addListener) {
+											mq.addListener(function (e) { syncVideoFormat(e.matches); });
+										}
+									})();
+								</script>
 
 								<hr class="wp-block-separator has-alpha-channel-opacity" />
 
