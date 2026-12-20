@@ -8002,7 +8002,12 @@ img {
   text-align: center;
   padding: 1rem 0; }
 
+.site-foot-social a {
+  border-bottom: none;
+  text-decoration: none; }
+
 .site-foot-social a:hover {
+  border-bottom: none;
   opacity: 1 !important; }
 
 /*============================================
