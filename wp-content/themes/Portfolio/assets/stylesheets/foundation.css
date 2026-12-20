@@ -8002,6 +8002,9 @@ img {
   text-align: center;
   padding: 1rem 0; }
 
+.site-foot-social a:hover {
+  opacity: 1 !important; }
+
 /*============================================
 
 Content Desktop Styles
