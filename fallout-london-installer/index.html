@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-TK2BPCQ');</script>
+    <!-- End Google Tag Manager -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <title>Fallout: London Standalone Dual-Installer — Keep Modded Next-Gen FO4 Intact</title>
+    <meta name="description" content="Open-source Windows, Linux & Steam Deck installer for Fallout: London. Builds an isolated 1.10.163.0 copy alongside your modded Next-Gen Fallout 4 & Creation Club saves." />
+    <link rel="canonical" href="https://designerofstuff.com/fallout-london-installer/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Fallout: London Standalone Dual-Installer" />
+    <meta property="og:description" content="Play Fallout: London without wiping your modded Next-Gen Fallout 4, Creation Club content, or saves. Windows 10/11 + Linux / Steam Deck." />
+    <meta property="og:url" content="https://designerofstuff.com/fallout-london-installer/" />
+    <meta property="og:image" content="https://designerofstuff.com/fallout-london-installer/banner.png" />
+    <meta property="og:image:width" content="1300" />
+    <meta property="og:image:height" content="372" />
+    <meta property="og:site_name" content="Designer of Stuff" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="icon.png" />
+    <link rel="apple-touch-icon" href="icon.png" />
+    <script>if (location.pathname.endsWith('/index.html')) history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash);</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Fallout: London Standalone Dual-Installer","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11, Linux, SteamOS","softwareVersion":"1.1.2","license":"https://opensource.org/licenses/MIT","description":"Standalone open-source CLI installer that isolates Fallout: London (1.10.163.0 + F4SE) in a separate directory alongside an existing Steam Next-Gen / Creation Club Fallout 4 installation.","author":{"@type":"Person","name":"Glendon Gengel","url":"https://designerofstuff.com/"},"url":"https://designerofstuff.com/fallout-london-installer/","downloadUrl":"https://github.com/haa-gg/fallout-london-installer/releases/latest"}</script>
+    <style>
+        :root {
+            --bg: #0e1217;
+            --bg-card: rgba(255, 255, 255, 0.04);
+            --bg-card-hover: rgba(255, 255, 255, 0.07);
+            --border: rgba(255, 255, 255, 0.1);
+            --text: #dce3ec;
+            --heading: #ffffff;
+            --muted: #9aa7b8;
+            --gold: #eeb84b;
+            --gold-bright: #ffd06b;
+            --blue: #3b82f6;
+            --green: #22c55e;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            background: radial-gradient(circle at 18% 0%, #172436 0%, #0e1217 48%) fixed var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+        }
+        a { color: inherit; text-decoration: none; }
+        .container { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            backdrop-filter: blur(12px);
+            background: rgba(14, 18, 23, 0.88);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 0;
+            flex-wrap: wrap;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            color: var(--heading);
+            font-size: 1rem;
+        }
+        .brand img { width: 34px; height: 34px; border-radius: 50%; }
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            font-size: 0.92rem;
+            color: var(--muted);
+            flex-wrap: wrap;
+        }
+        .nav-links a:hover { color: var(--heading); }
+
+        .hero { padding: 42px 0 28px; }
+        .banner-wrap {
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+            margin-bottom: 28px;
+        }
+        .banner-wrap img { display: block; width: 100%; height: auto; }
+
+        .badge-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        .badge {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 11px;
+            border-radius: 999px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--gold-bright);
+        }
+        h1 {
+            margin: 0 0 14px;
+            font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+            line-height: 1.15;
+            color: var(--heading);
+        }
+        .lead {
+            font-size: 1.1rem;
+            color: var(--muted);
+            max-width: 780px;
+            margin: 0 0 24px;
+        }
+        .cta-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.96rem;
+            border: 1px solid var(--border);
+            transition: transform 0.14s ease, background 0.14s ease;
+        }
+        .btn:hover { transform: translateY(-1px); }
+        .btn-primary {
+            background: var(--gold);
+            color: #11161d;
+            border-color: var(--gold);
+        }
+        .btn-primary:hover { background: var(--gold-bright); }
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--heading);
+        }
+        .btn-secondary:hover { background: var(--bg-card-hover); }
+
+        section { padding: 34px 0; border-top: 1px solid var(--border); }
+        h2 {
+            margin: 0 0 18px;
+            font-size: 1.55rem;
+            color: var(--heading);
+        }
+        h3 { margin: 0 0 8px; font-size: 1.08rem; color: var(--heading); }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 18px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+        .shot {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+        }
+        .shot img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+        }
+        .shot figcaption {
+            margin-top: 10px;
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            font-size: 0.94rem;
+        }
+        th, td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            vertical-align: top;
+        }
+        th { background: rgba(255, 255, 255, 0.05); color: var(--heading); }
+        tr:last-child td { border-bottom: none; }
+        .yes { color: var(--green); font-weight: 600; }
+
+        pre, code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.88rem;
+        }
+        code {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 2px 6px;
+            border-radius: 5px;
+            color: #e6edf3;
+        }
+        pre {
+            background: #090c10;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            overflow-x: auto;
+            color: #e6edf3;
+            margin: 10px 0 0;
+        }
+        ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
+        li { margin-bottom: 6px; }
+
+        footer {
+            padding: 28px 0 42px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.88rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        footer a { color: var(--gold-bright); }
+    </style>
+</head>
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TK2BPCQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <header class="nav">
+        <div class="container nav-inner">
+            <a class="brand" href="#top">
+                <img src="icon.png" alt="Fallout: London Top-Hat Pip-Boy">
+                <span>FOLON Standalone Dual-Installer</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#how-it-works">How It Works</a>
+                <a href="#fixes">Bugfix Pack</a>
+                <a href="#usage">Windows &amp; Linux</a>
+                <a href="#verify">Source &amp; Checksums</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top" class="container">
+        <div class="hero">
+            <div class="banner-wrap">
+                <img src="banner.png" alt="Fallout: London Standalone Dual-Installer Banner" width="1300" height="372">
+            </div>
+
+            <div class="badge-row">
+                <span class="badge">Release v1.1.2</span>
+                <span class="badge">Windows 10 / 11</span>
+                <span class="badge">Linux &amp; Steam Deck (SteamOS)</span>
+                <span class="badge">MIT Open Source</span>
+            </div>
+
+            <h1>Play Fallout: London without wiping your modded Next-Gen Fallout 4.</h1>
+            <p class="lead">
+                An open-source CLI installer that builds a clean, isolated <code>1.10.163.0</code> copy of
+                <em>Fallout 4</em> + <em>Fallout: London</em> on any drive you choose — leaving your existing
+                Next-Gen (<code>1.10.980+</code>) mods, Creation Club items, and saves untouched.
+            </p>
+
+            <div class="cta-row">
+                <a class="btn btn-primary" href="https://github.com/haa-gg/fallout-london-installer/releases/latest" target="_blank" rel="noopener">
+                    Download Latest (GitHub v1.1.2)
+                </a>
+                <a class="btn btn-secondary" href="https://www.nexusmods.com/fallout4/mods/112887" target="_blank" rel="noopener">
+                    View on Nexus Mods (#112887)
+                </a>
+                <a class="btn btn-secondary" href="https://github.com/haa-gg/fallout-london-installer" target="_blank" rel="noopener">
+                    Audit Source on GitHub
+                </a>
+            </div>
+        </div>
+
+        <section>
+            <div class="grid-2">
+                <figure class="shot">
+                    <img src="steam-preview.png" alt="Fallout: London registered alongside Fallout 4 in Steam Library">
+                    <figcaption>Registered cleanly in Steam Library alongside your original Next-Gen Fallout 4 install, complete with custom top-hat artwork.</figcaption>
+                </figure>
+                <figure class="shot">
+                    <img src="installer-preview.png" alt="CLI installer excluding Creation Club and mods while estimating disk space">
+                    <figcaption>Strict whitelist scanner skips Creation Club (<code>cc*</code>), <code>TexturesPatch.ba2</code>, ENBs, and loose mods before copying.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="how-it-works">
+            <h2>Why Use an Isolated Dual-Installer?</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Capability</th>
+                        <th>Standard Steam Downgrader</th>
+                        <th>FOLON Standalone Dual-Installer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Keeps existing Next-Gen Fallout 4 &amp; mods intact</td>
+                        <td>No — overwrites live Steam folder</td>
+                        <td class="yes">Yes — copies clean Base + 6 DLCs to a new folder</td>
+                    </tr>
+                    <tr>
+                        <td>Excludes Creation Club, Hi-Res Pack &amp; ENBs</td>
+                        <td>Manual cleanup required</td>
+                        <td class="yes">Automatic strict whitelist filter</td>
+                    </tr>
+                    <tr>
+                        <td>Downgrades copy to <code>1.10.163.0</code></td>
+                        <td>Overwrites live binaries</td>
+                        <td class="yes">Differential DepotDownloader (SHA-1 skips matching <code>.ba2</code>s)</td>
+                    </tr>
+                    <tr>
+                        <td>Isolates <code>My Games\Fallout4</code> &amp; <code>Plugins.txt</code></td>
+                        <td>Shared profiles break saves</td>
+                        <td class="yes">Windows auto-swapper / Linux isolated <code>compatdata</code> prefix</td>
+                    </tr>
+                    <tr>
+                        <td>Platforms supported</td>
+                        <td>Windows only</td>
+                        <td class="yes">Windows 10/11 + Linux &amp; Steam Deck (SteamOS)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="fixes">
+            <h2>Optional Community Fix Pack (<code>[Y/n]</code>)</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>FixCanResumeStack.dll</h3>
+                    <p>Eliminates the 60-second Papyrus save and quicksave freeze common in long Fallout: London sessions.</p>
+                </div>
+                <div class="card">
+                    <h3>HangRescue.dll + Flip-Model</h3>
+                    <p>Borderless DXGI flip-model defaults with <code>Ctrl+Shift+Esc</code> cursor release and <code>Ctrl+Alt+Backspace</code> instant force-kill if the game deadlocks.</p>
+                </div>
+                <div class="card">
+                    <h3>FOLON_QuestBugfixes.esp</h3>
+                    <p>ESL-flagged patch unsticking <em>Swan &amp; Mitre</em> (Stage 107 / Nelson), <em>Fidei Defensor</em>, and the <em>Skylanes Flight 1984</em> Islington Pig-Rat crash, plus <code>bNVFlexDrawDebris=0</code>.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="usage">
+            <h2>Quick Start (Windows &amp; Linux / Steam Deck)</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Windows 10 / 11</h3>
+                    <ul>
+                        <li>Extract <code>FOLON_Installer-v1.1.2.zip</code> anywhere.</li>
+                        <li>Double-click <code>Install_Fallout_London.bat</code>.</li>
+                        <li>Pick any target drive (&ge; 75 GB free), sign into Steam for the <code>1.10.163.0</code> downgrade, and sign into GOG (or point at an existing FOLON folder/offline installer).</li>
+                        <li>Restart Steam once when finished. Use <code>Restore Steam FO4 Profile.lnk</code> if you ever crash mid-session.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Linux &amp; Steam Deck (SteamOS Desktop Mode)</h3>
+                    <ul>
+                        <li>Extract the zip and open Konsole in that folder:</li>
+                    </ul>
+                    <pre>bash Install_Fallout_London_Linux.sh</pre>
+                    <ul>
+                        <li>Uses pre-installed <code>python3</code> stdlib (minimal Arch needs <code>sudo pacman -S python</code>).</li>
+                        <li>Detects native, Flatpak, and microSD <code>/run/media/</code> libraries, merges split-case <code>ext4</code> folders, sets <code>proton_experimental</code> in <code>config.vdf</code>, sets <code>1280x800</code> on Steam Deck, and patches <code>Buffout4 MemoryManager=false</code>.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="verify">
+            <h2>Open-Source Auditability &amp; Checksums</h2>
+            <p style="color: var(--muted); max-width: 820px;">
+                Every script is human-readable PowerShell, Python, and C# on GitHub under the MIT License.
+                No copyrighted Bethesda or Team FOLON files are redistributed — tools pull directly from your own Steam and free GOG accounts.
+            </p>
+            <pre>SHA-256 (FOLON_Installer-v1.1.2.zip): B40D4070A28259BE0997EEEE8781094D5046E49C662594FFB7DB5592E72B6F80
+SHA-256 (LaunchFalloutLondon.exe)   : FECF4C206EC2FEC443D333A9B2708106844E8C8CD7A2BFC74CB98C9426062820</pre>
+        </section>
+    </main>
+
+    <footer class="container">
+        <span>Built by <a href="https://designerofstuff.com/">Glendon Gengel</a> &middot; MIT Licensed</span>
+        <span>
+            <a href="https://github.com/haa-gg/fallout-london-installer" target="_blank" rel="noopener">GitHub</a> &middot;
+            <a href="https://github.com/haa-gg/fallout-london-installer/issues" target="_blank" rel="noopener">Report Issues</a> &middot;
+            <a href="https://www.nexusmods.com/fallout4/mods/112887" target="_blank" rel="noopener">Nexus Mods</a>
+        </span>
+    </footer>
+</body>
+</html>
