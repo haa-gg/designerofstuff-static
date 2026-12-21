@@ -27,7 +27,7 @@
     <link rel="icon" type="image/png" href="icon.png" />
     <link rel="apple-touch-icon" href="icon.png" />
     <script>if (location.pathname.endsWith('/index.html')) history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash);</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Fallout: London Standalone Dual-Installer","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11, Linux, SteamOS","softwareVersion":"1.1.2","license":"https://opensource.org/licenses/MIT","description":"Standalone open-source CLI installer that isolates Fallout: London (1.10.163.0 + F4SE) in a separate directory alongside an existing Steam Next-Gen / Creation Club Fallout 4 installation.","author":{"@type":"Person","name":"Glendon Gengel","url":"https://designerofstuff.com/"},"url":"https://designerofstuff.com/fallout-london-installer/","downloadUrl":"https://github.com/haa-gg/fallout-london-installer/releases/latest"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Fallout: London Standalone Dual-Installer","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11, Linux, SteamOS","softwareVersion":"1.1.5","license":"https://opensource.org/licenses/MIT","description":"Standalone open-source CLI installer that isolates Fallout: London (1.10.163.0 + F4SE) in a separate directory alongside an existing Steam Next-Gen / Creation Club Fallout 4 installation.","author":{"@type":"Person","name":"Glendon Gengel","url":"https://designerofstuff.com/"},"url":"https://designerofstuff.com/fallout-london-installer/","downloadUrl":"https://github.com/haa-gg/fallout-london-installer/releases/latest"}</script>
     <style>
         :root {
             --bg: #0e1217;
@@ -279,10 +279,10 @@
             </div>
 
             <div class="badge-row">
-                <span class="badge">Release v1.1.2</span>
+                <span class="badge">Release v1.1.5</span>
                 <span class="badge">Windows 10 / 11</span>
                 <span class="badge">Linux &amp; Steam Deck (SteamOS)</span>
-                <span class="badge">MIT Open Source</span>
+                <span class="badge">PE-Free Zip &middot; MIT Open Source</span>
             </div>
 
             <h1>Play Fallout: London without wiping your modded Next-Gen Fallout 4.</h1>
@@ -294,7 +294,7 @@
 
             <div class="cta-row">
                 <a class="btn btn-primary" href="https://github.com/haa-gg/fallout-london-installer/releases/latest" target="_blank" rel="noopener">
-                    Download Latest (GitHub v1.1.2)
+                    Download Latest (GitHub v1.1.5)
                 </a>
                 <a class="btn btn-secondary" href="https://www.nexusmods.com/fallout4/mods/112887" target="_blank" rel="noopener">
                     View on Nexus Mods (#112887)
@@ -360,7 +360,11 @@
 
         <section id="fixes">
             <h2>Optional Community Fix Pack (<code>[Y/n]</code>)</h2>
-            <div class="grid-3">
+            <div class="grid-2">
+                <div class="card">
+                    <h3>DXVK v2.4.1 (AMD GPU Video Fix)</h3>
+                    <p>Auto-enabled on Windows AMD GPUs (dual AMD+NVIDIA safely skipped): SHA-256 verifies official <code>dxvk-2.4.1</code> (<code>d3d11.dll</code> + <code>dxgi.dll</code>, or ENB <code>dxvk.dll</code> <code>[PROXY]</code>) to stop Bink video crashes on New Game &amp; the Metro train crash. <em>(Linux/Steam Deck already uses Proton DXVK.)</em></p>
+                </div>
                 <div class="card">
                     <h3>FixCanResumeStack.dll</h3>
                     <p>Eliminates the 60-second Papyrus save and quicksave freeze common in long Fallout: London sessions.</p>
@@ -382,7 +386,7 @@
                 <div class="card">
                     <h3>Windows 10 / 11</h3>
                     <ul>
-                        <li>Extract <code>FOLON_Installer-v1.1.2.zip</code> anywhere.</li>
+                        <li>Extract <code>FOLON_Installer-v1.1.5.zip</code> anywhere.</li>
                         <li>Double-click <code>Install_Fallout_London.bat</code>.</li>
                         <li>Pick any target drive (&ge; 75 GB free), sign into Steam for the <code>1.10.163.0</code> downgrade, and sign into GOG (or point at an existing FOLON folder/offline installer).</li>
                         <li>Restart Steam once when finished. Use <code>Restore Steam FO4 Profile.lnk</code> if you ever crash mid-session.</li>
@@ -391,7 +395,7 @@
                 <div class="card">
                     <h3>Linux &amp; Steam Deck (SteamOS Desktop Mode)</h3>
                     <ul>
-                        <li>Extract the zip and open Konsole in that folder:</li>
+                        <li>Extract the zip and double-click <code>Install_Fallout_London_SteamDeck.desktop</code> in Dolphin, or open Konsole in that folder:</li>
                     </ul>
                     <pre>bash Install_Fallout_London_Linux.sh</pre>
                     <ul>
@@ -405,11 +409,12 @@
         <section id="verify">
             <h2>Open-Source Auditability &amp; Checksums</h2>
             <p style="color: var(--muted); max-width: 820px;">
-                Every script is human-readable PowerShell, Python, and C# on GitHub under the MIT License.
+                Every script is human-readable PowerShell, Python, and C# on GitHub under the MIT License — the main release archive contains zero precompiled <code>.exe</code> or <code>.dll</code> binaries (<code>LaunchFalloutLondon.exe</code> compiles locally via <code>csc.exe</code>, and optional DLLs/DXVK are SHA-256 verified on download).
                 No copyrighted Bethesda or Team FOLON files are redistributed — tools pull directly from your own Steam and free GOG accounts.
             </p>
-            <pre>SHA-256 (FOLON_Installer-v1.1.2.zip): B40D4070A28259BE0997EEEE8781094D5046E49C662594FFB7DB5592E72B6F80
-SHA-256 (LaunchFalloutLondon.exe)   : FECF4C206EC2FEC443D333A9B2708106844E8C8CD7A2BFC74CB98C9426062820</pre>
+            <pre>SHA-256 (FOLON_Installer-v1.1.5.zip): 8694808457A2E91B806F9044403BEE72E7A37C90A7B8793A87EF27FE02F59D7A
+SHA-256 (FOLON_Bugfix_DLLs.zip)     : 2073245A246DBA38861EB5D49CB0F75B7198DA70D0C8F0DD42FD4AEA1B2DF624
+SHA-256 (LaunchFalloutLondon.exe)   : 0F8137F2451B54562C0CE50FDC5CC37C70AC733B4CF557CF96D23BA168912A64</pre>
         </section>
     </main>
 
