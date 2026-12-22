@@ -234,13 +234,14 @@
 										built <strong>BraveCast</strong> to turn dedicated spare TV machines into a
 										dead-simple, ad-free &amp; sponsor-skipping media receiver.</p>
 
-									<p class="wp-block-paragraph">No browser extensions, no Python packages to
-										<code>pip install</code>, and no daily-driver workstation compromises. It
-										speaks the exact same DIAL discovery protocol your phone&#8217;s official
-										YouTube app already uses, launches Brave Browser in fullscreen kiosk mode with
-										Brave Shields stripping ads, skips sponsor reads via <strong>SponsorBlock</strong>,
-										and throws in Spotify Connect, Prime Video, and a mobile Web Remote. Set it up
-										once on a dedicated TV box and the whole house can cast to it like any other TV.
+									<p class="wp-block-paragraph">No browser extensions, no extra remote web apps to
+										fiddle with, no Python packages to <code>pip install</code>, and no daily-driver
+										workstation compromises. It speaks the exact same DIAL discovery protocol your
+										phone&#8217;s official YouTube app already uses, launches Brave Browser in
+										fullscreen kiosk mode with Brave Shields stripping ads, skips sponsor reads via
+										<strong>SponsorBlock</strong>, and integrates with Spotify Connect. Set it up
+										once on a dedicated TV box and anyone in the house can cast straight from the
+										YouTube app or Chrome.
 									</p>
 
 									<hr class="wp-block-separator has-alpha-channel-opacity" />
@@ -249,14 +250,12 @@
 
 									<ul class="wp-block-list">
 										<li><strong>Receiver Daemon:</strong> Zero-dependency Python 3 multi-threaded
-											HTTP, SSE, &amp; SSDP (DIAL) server</li>
+											HTTP &amp; SSDP (DIAL) server</li>
 										<li><strong>Playback &amp; Ad/Sponsor Blocking:</strong> Brave Browser in Kiosk
 											mode (Brave Shields) + Chrome DevTools Protocol (CDP) autopilot +
 											<strong>SponsorBlock</strong> (privacy-preserving 4-char SHA-256 prefix
 											skip via <code>sponsor.ajay.app</code>) + multi-client YouTube InnerTube
 											autoplay</li>
-										<li><strong>Web Remote:</strong> Vanilla JS, HTML, CSS + bundled
-											<code>hls.min.js</code></li>
 										<li><strong>Audio &amp; Hardware:</strong> <code>librespot</code> (Spotify
 											Connect) + macOS <code>LaunchAgent</code> / Windows Task Scheduler / Linux
 											<code>systemd --user</code> + HDMI-CEC &amp; OS display/taskbar guards</li>
@@ -290,7 +289,7 @@
 											Kiosk window, and lets Brave Shields strip pre-roll and mid-roll ads.
 											<em>(Note: Because it speaks YouTube&#8217;s DIAL protocol rather than
 											Google&#8217;s encrypted Cast v2 protocol, Netflix/Disney+ mobile apps won&#8217;t
-											list it—use the Web Remote for Prime Video instead.)</em></li>
+											list it.)</em></li>
 										<li><strong>Built-In SponsorBlock:</strong> While playing a video, the CDP
 											autopilot queries SponsorBlock&#8217;s hash-prefix endpoint in the background
 											(sending only 4 hex characters of the SHA-256 video ID, never the full video)
@@ -301,13 +300,7 @@
 										<li><strong>Bump, Don&#8217;t Queue:</strong> I originally built a fancy
 											fair-share party queue with upvotes. Then I watched actual humans use it.
 											Turns out people don&#8217;t want an orderly line—they want to hit Cast and
-											take over the TV. So now whoever casts last wins, whether that&#8217;s
-											YouTube bumping a Prime Video show or the other way around.</li>
-										<li><strong>Mobile Web Remote:</strong> Anyone on the Wi-Fi can pull up
-											<code>http://&lt;ip&gt;:8099/</code> on their phone to search YouTube or
-											Prime Video, bump the TV, and handle play/pause, seek, volume, skip, and
-											stop (including a windowed <strong>Prime Sign-In</strong> toggle for DRM
-											titles).</li>
+											take over the TV. So now whoever casts last wins.</li>
 										<li><strong>Headless CDP Autopilot:</strong> Normally YouTube TV parks on the
 											home screen once a video ends—or gets stuck on a signed-out &#8220;Watch as
 											guest&#8221; prompt. BraveCast hooks into the kiosk&#8217;s DevTools port and
